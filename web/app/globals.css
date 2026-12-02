@@ -42,7 +42,7 @@
 }
 
 html { background: var(--bg); color: var(--ink); color-scheme: light; }
-body { font-family: var(--font-space), system-ui, sans-serif; font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; background: var(--bg); color: var(--ink); }
+body { font-family: var(--font-space), system-ui, sans-serif; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; background: var(--bg); color: var(--ink); }
 ::selection { background: var(--mark-soft); }
 button { cursor: pointer; font: inherit; }
 :focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
@@ -50,7 +50,7 @@ textarea, input, select { color: var(--ink); font: inherit; }
 select option { background: #ffffff; }
 
 h1, h2, .font-display { font-weight: 600; letter-spacing: -0.025em; }
-.label { font-family: var(--font-jetbrains), ui-monospace, monospace; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.label { font-family: var(--font-jetbrains), ui-monospace, monospace; font-size: 12.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-3); }
 .mark { background: linear-gradient(transparent 62%, var(--mark-soft) 62%); padding: 0 2px; }
 .hairline { border: 1px solid var(--line); }
 .tnum { font-variant-numeric: tabular-nums; }

@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUp, ChevronDown, Plus, TriangleAlert } from "lucide-react";
 import { motion } from "motion/react";
 import CountUp from "@/components/CountUp";
@@ -22,6 +22,8 @@ export default function AppPage() {
   const [recents, setRecents] = useState<RecentRun[]>([]);
   const [tab, setTab] = useState<(typeof TABS)[number]>("Evidence");
   const [calm, setCalm] = useState(true);
+  const endRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { endRef.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "end" }); }, [s.approval, s.activity, s.done, s.error, s.notes.length, calm]);
   useEffect(() => { setCalm(window.matchMedia("(prefers-reduced-motion: reduce)").matches); }, []);
 
   useEffect(() => { fetchRecents().then(setRecents); }, [s.id, s.done]);
@@ -36,20 +38,20 @@ export default function AppPage() {
   const composer = (
     <form onSubmit={(e) => { e.preventDefault(); submit(q); }} className="w-full overflow-hidden rounded-xl bg-card hairline">
       <div className="relative border-b border-[var(--line)] px-3 py-2">
-        <button type="button" onClick={() => setMode(!mode)} className="inline-flex h-8 items-center gap-2 rounded-lg px-2 text-[13px] font-medium text-ink2 hover:bg-raised">
+        <button type="button" onClick={() => setMode(!mode)} className="inline-flex h-8 items-center gap-2 rounded-lg px-2 text-[14px] font-medium text-ink2 hover:bg-raised">
           Papers<ChevronDown size={14} strokeWidth={1.5} />
         </button>
         {mode && (
           <div className="absolute left-3 top-11 z-10 w-56 rounded-xl bg-card p-1 shadow-[0_8px_24px_rgba(0,0,0,0.08)] hairline">
-            <button type="button" onClick={() => setMode(false)} className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-[14px] hover:bg-raised">Papers<span className="text-[12px] text-ink3">Active</span></button>
-            <div className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-[14px] text-ink3">Products<span className="text-[12px]">Coming soon</span></div>
+            <button type="button" onClick={() => setMode(false)} className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-[15px] hover:bg-raised">Papers<span className="text-[13px] text-ink3">Active</span></button>
+            <div className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-[15px] text-ink3">Products<span className="text-[13px]">Coming soon</span></div>
           </div>
         )}
       </div>
       <textarea value={q} onChange={(e) => setQ(e.target.value)} rows={s.started ? 2 : 4}
         onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(q); } }}
         placeholder={s.started ? "Ask a new question" : "Ask a research question"} aria-label="Research question"
-        className="block w-full resize-none bg-transparent px-4 py-3 text-[15px] leading-6 outline-none placeholder:text-ink3" />
+        className="block w-full resize-none bg-transparent px-4 py-3 text-[16px] leading-6 outline-none placeholder:text-ink3" />
       <div className="flex justify-end px-3 pb-3">
         <button type="submit" disabled={!q.trim() || running} aria-label="Send" className="flex h-9 w-9 items-center justify-center rounded-full bg-mark text-[var(--on-mark)] disabled:opacity-30">
           <ArrowUp size={18} strokeWidth={1.5} />
@@ -61,16 +63,16 @@ export default function AppPage() {
   return (
     <div className="relative flex h-screen">
       <aside className="relative z-10 hidden w-[260px] shrink-0 flex-col border-r border-[var(--line)] bg-bg p-3 md:flex">
-        <Link href="/" className="mb-4 px-3 pt-1 text-[17px] font-semibold tracking-tight">refero</Link>
-        <button onClick={reset} className="flex h-9 items-center gap-2 rounded-lg bg-raised px-3 text-[14px] font-medium">
+        <Link href="/" className="mb-4 px-3 pt-1 text-[18px] font-semibold tracking-tight">refero</Link>
+        <button onClick={reset} className="flex h-9 items-center gap-2 rounded-lg bg-raised px-3 text-[15px] font-medium">
           <Plus size={16} strokeWidth={1.5} />New
         </button>
         <p className="label mb-2 mt-6 px-3">Recents</p>
         <nav className="flex-1 space-y-0.5 overflow-y-auto" aria-label="Recent runs">
-          {recents.length === 0 && <p className="px-3 text-[13px] text-ink3">No runs yet</p>}
+          {recents.length === 0 && <p className="px-3 text-[14px] text-ink3">No runs yet</p>}
           {recents.map((r) => (
             <button key={r.run_id} onClick={() => attach(r.run_id)} title={r.question}
-              className={`block h-9 w-full truncate rounded-lg px-3 text-left text-[14px] hover:bg-raised ${s.id === r.run_id ? "bg-raised" : ""}`}>
+              className={`block h-9 w-full truncate rounded-lg px-3 text-left text-[15px] hover:bg-raised ${s.id === r.run_id ? "bg-raised" : ""}`}>
               {r.question}
             </button>
           ))}
@@ -85,7 +87,7 @@ export default function AppPage() {
               {composer}
               <div className="mt-4 space-y-1">
                 {STARTERS.map((t) => (
-                  <button key={t} onClick={() => submit(t)} className="block w-full rounded-lg px-3 py-2 text-left text-[14px] text-ink2 hover:bg-raised">{t}</button>
+                  <button key={t} onClick={() => submit(t)} className="block w-full rounded-lg px-3 py-2 text-left text-[15px] text-ink2 hover:bg-raised">{t}</button>
                 ))}
               </div>
             </div>
@@ -94,11 +96,11 @@ export default function AppPage() {
               <div className="flex-1 overflow-y-auto">
                 <div className="mx-auto w-full max-w-[720px] space-y-5 px-6 py-6">
                   {s.mock && (
-                    <p className="flex items-center gap-2 rounded-lg bg-[var(--warn-soft)] px-3 py-2 text-[13px] text-[var(--warn)]">
+                    <p className="flex items-center gap-2 rounded-lg bg-[var(--warn-soft)] px-3 py-2 text-[14px] text-[var(--warn)]">
                       <TriangleAlert size={16} strokeWidth={1.5} />Sample run with placeholder sources, not real research
                     </p>
                   )}
-                  <p className="ml-auto w-fit max-w-[85%] rounded-2xl bg-raised px-4 py-2.5 text-[15px] leading-6">{s.question}</p>
+                  <p className="ml-auto w-fit max-w-[85%] rounded-2xl bg-raised px-4 py-2.5 text-[16px] leading-6">{s.question}</p>
 
                   <ol className="flex flex-wrap gap-1.5" aria-label="Progress">
                     {STAGES.map((st, i) => {
@@ -122,7 +124,7 @@ export default function AppPage() {
                         ...(s.data.trust && s.data.trust.total ? [{ k: "Trust score", v: Math.round((s.data.trust.supported / s.data.trust.total) * 100), suf: "%" }] : []),
                       ].map((c) => (
                         <div key={c.k} className="rounded-lg bg-card px-3 py-3 hairline">
-                          <dd className="font-mono text-[24px] leading-none text-ink tnum"><CountUp to={c.v} duration={1.2} trigger="load" suffix={c.suf} /></dd>
+                          <dd className="font-mono text-[26px] leading-none text-ink tnum"><CountUp to={c.v} duration={1.2} trigger="load" suffix={c.suf} /></dd>
                           <dt className="label mt-2">{c.k}</dt>
                         </div>
                       ))}
@@ -132,15 +134,16 @@ export default function AppPage() {
                   {s.approval && <ApprovalCard key={s.approval.stage + s.approval.items.join("|")} a={s.approval} step={step} onDecide={decide} />}
 
                   {running && s.activity && !s.approval && (
-                    <p key={s.activity} className="rise text-[14px] text-ink2 opacity-80" role="status">{s.activity}</p>
+                    <p key={s.activity} className="rise text-[15px] text-ink2 opacity-80" role="status">{s.activity}</p>
                   )}
-                  {s.error && <p className="rounded-xl bg-[var(--bad-soft)] px-4 py-3 text-[14px] text-bad" role="alert">{s.error}</p>}
+                  {s.error && <p className="rounded-xl bg-[var(--bad-soft)] px-4 py-3 text-[15px] text-bad" role="alert">{s.error}</p>}
                   {s.done && s.data.abstain && (
-                    <p className="rounded-xl bg-raised px-4 py-3 text-[14px] text-ink2">Refero stopped because the evidence was too thin: {s.data.abstain.reason}</p>
+                    <p className="rounded-xl bg-raised px-4 py-3 text-[15px] text-ink2">Refero stopped because the evidence was too thin: {s.data.abstain.reason}</p>
                   )}
                   {s.done && !s.data.abstain && (
-                    <p className="text-[14px] text-ink2">Done{s.data.trust ? `: ${s.data.trust.trust}` : ""}. The Checks tab shows every sentence next to its quote.</p>
+                    <p className="text-[15px] text-ink2">Done{s.data.trust ? `: ${s.data.trust.trust}` : ""}. The Checks tab shows every sentence next to its quote.</p>
                   )}
+                  <div ref={endRef} />
                 </div>
               </div>
               <div className="mx-auto w-full max-w-[720px] px-6 pb-5">{composer}</div>
@@ -155,12 +158,12 @@ export default function AppPage() {
                 const count = t === "Evidence" ? s.notes.length : t === "Checks" ? s.data.verdicts?.length : undefined;
                 return (
                   <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
-                    className={`-mb-px h-10 shrink-0 border-b-2 px-3 text-[14px] ${tab === t ? "border-ink font-medium" : "border-transparent text-ink3 hover:text-ink"}`}>
-                    {t}{count ? <span className="ml-1.5 text-[12px] text-ink3 tnum">{count}</span> : null}
+                    className={`-mb-px h-10 shrink-0 border-b-2 px-3 text-[15px] ${tab === t ? "border-ink font-medium" : "border-transparent text-ink3 hover:text-ink"}`}>
+                    {t}{count ? <span className="ml-1.5 text-[13px] text-ink3 tnum">{count}</span> : null}
                   </button>
                 );
               })}
-              {s.id && <Link href={`/constellation?run=${s.id}`} className="ml-auto mb-1 h-8 shrink-0 whitespace-nowrap rounded-lg px-3 text-[13px] leading-8 text-ink2 hover:bg-raised">Constellation</Link>}
+              {s.id && <Link href={`/constellation?run=${s.id}`} className="ml-auto mb-1 h-8 shrink-0 whitespace-nowrap rounded-lg px-3 text-[14px] leading-8 text-ink2 hover:bg-raised">Constellation</Link>}
             </div>
             <div className="flex-1 overflow-y-auto px-6 py-6" role="tabpanel">
               {tab === "Report" && <Report data={s.data} notes={s.notes} markdown={s.report} />}

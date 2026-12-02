@@ -19,7 +19,7 @@ export function VerdictBadge({ v, delay = 0 }: { v: string; delay?: number }) {
   return (
     <motion.span initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
       transition={{ type: "spring", stiffness: 420, damping: 22, delay }}
-      className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[12px] font-medium" style={{ color: s.fg, background: s.bg }}>
+      className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[13px] font-medium" style={{ color: s.fg, background: s.bg }}>
       {Icon && <Icon size={12} strokeWidth={1.75} />}
       {s.label}
     </motion.span>
@@ -27,13 +27,13 @@ export function VerdictBadge({ v, delay = 0 }: { v: string; delay?: number }) {
 }
 
 function CiteChip({ note, verdict }: { note?: Note; verdict?: string }) {
-  if (!note) return <span className="font-mono text-[12px] text-ink3">[missing]</span>;
+  if (!note) return <span className="font-mono text-[13px] text-ink3">[missing]</span>;
   return (
     <span className="group relative inline-block align-baseline">
-      <button className="ml-1 rounded px-1.5 py-px font-mono text-[12px] text-ink2 hairline bg-card hover:bg-raised">{note.id}</button>
-      <span className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 w-80 -translate-x-1/2 rounded-xl bg-card p-3 text-left text-[13px] leading-5 opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.08)] hairline transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
+      <button className="ml-1 rounded px-1.5 py-px font-mono text-[13px] text-ink2 hairline bg-card hover:bg-raised">{note.id}</button>
+      <span className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 w-80 -translate-x-1/2 rounded-xl bg-card p-3 text-left text-[14px] leading-5 opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.08)] hairline transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
         <span className="mark">“{note.quote}”</span>
-        <span className="mt-2 flex items-center justify-between gap-2 text-[12px] text-ink3">
+        <span className="mt-2 flex items-center justify-between gap-2 text-[13px] text-ink3">
           <span className="truncate">{note.source_title}</span>
           {verdict && <VerdictBadge v={verdict} />}
         </span>
@@ -69,12 +69,12 @@ export function Report({ data, notes, markdown }: { data: RunData; notes: Note[]
   if (!text) return <Empty>The report appears here once Refero has written and checked it</Empty>;
   const lines = text.split("\n").filter((l) => l.trim() && !l.startsWith("## Run notes") );
   return (
-    <article className="mx-auto max-w-[680px] space-y-4 pb-16 text-[15px] leading-7">
+    <article className="mx-auto max-w-[680px] space-y-4 pb-16 text-[16px] leading-7">
       {lines.map((l, i) => {
-        if (l.startsWith("# ")) return <h1 key={i} className="font-display text-[32px] font-normal leading-tight">{l.slice(2)}</h1>;
-        if (l.startsWith("## ")) return <h2 key={i} className="pt-4 text-[18px] font-medium">{l.slice(3)}</h2>;
-        if (l.startsWith("### ")) return <h3 key={i} className="pt-2 text-[15px] font-medium">{l.slice(4)}</h3>;
-        if (l.startsWith("> ")) return <p key={i} className="rounded-lg bg-raised px-3 py-2 text-[13px] leading-5 text-ink2">{inline(l.slice(2), byId, worst, `q${i}`)}</p>;
+        if (l.startsWith("# ")) return <h1 key={i} className="font-display text-[34px] font-normal leading-tight">{l.slice(2)}</h1>;
+        if (l.startsWith("## ")) return <h2 key={i} className="pt-4 text-[19px] font-medium">{l.slice(3)}</h2>;
+        if (l.startsWith("### ")) return <h3 key={i} className="pt-2 text-[16px] font-medium">{l.slice(4)}</h3>;
+        if (l.startsWith("> ")) return <p key={i} className="rounded-lg bg-raised px-3 py-2 text-[14px] leading-5 text-ink2">{inline(l.slice(2), byId, worst, `q${i}`)}</p>;
         if (/^\s*[-*] /.test(l)) return <p key={i} className="pl-4 -indent-4">• {inline(l.replace(/^\s*[-*] /, ""), byId, worst, `b${i}`)}</p>;
         return <p key={i}>{inline(l, byId, worst, `p${i}`)}</p>;
       })}
@@ -83,7 +83,7 @@ export function Report({ data, notes, markdown }: { data: RunData; notes: Note[]
 }
 
 export function Empty({ children }: { children: React.ReactNode }) {
-  return <div className="flex h-full min-h-[240px] items-center justify-center px-8 text-center text-[14px] text-ink3">{children}</div>;
+  return <div className="flex h-full min-h-[240px] items-center justify-center px-8 text-center text-[15px] text-ink3">{children}</div>;
 }
 
 export function Evidence({ notes, data }: { notes: Note[]; data: RunData }) {
@@ -95,7 +95,7 @@ export function Evidence({ notes, data }: { notes: Note[]; data: RunData }) {
   const stance = (id: string) => data.meter?.stances?.[id]?.stance;
   return (
     <div>
-      <div className="mb-3 flex items-center gap-3 text-[13px] text-ink2">
+      <div className="mb-3 flex items-center gap-3 text-[14px] text-ink2">
         <span className="tnum">{notes.length} findings</span>
         {data.meter && <span>Overall: {data.meter.overall}</span>}
         <label className="ml-auto flex items-center gap-2">Sort
@@ -105,7 +105,7 @@ export function Evidence({ notes, data }: { notes: Note[]; data: RunData }) {
         </label>
       </div>
       <SpotlightCard theme="light" className="overflow-x-auto rounded-xl! p-0! hairline">
-        <table className="w-full min-w-[720px] border-collapse text-left text-[13px] leading-5">
+        <table className="w-full min-w-[720px] border-collapse text-left text-[14px] leading-5">
           <thead className="text-ink3">
             <tr className="border-b border-[var(--line)]">
               {["Finding", "Exact quote", "Source", "Confidence", "Stance"].map((h) => <th key={h} className="px-3 py-2.5 font-medium">{h}</th>)}
@@ -114,7 +114,7 @@ export function Evidence({ notes, data }: { notes: Note[]; data: RunData }) {
           <tbody>
             {rows.map((n) => (
               <tr key={n.id} className="border-b border-[var(--line)] align-top last:border-0">
-                <td className="max-w-[220px] px-3 py-3"><span className="mb-1 block font-mono text-[12px] text-ink3">{n.id}</span>{n.claim}</td>
+                <td className="max-w-[220px] px-3 py-3"><span className="mb-1 block font-mono text-[13px] text-ink3">{n.id}</span>{n.claim}</td>
                 <td className="max-w-[280px] px-3 py-3 text-ink2"><span className="mark">“{n.quote}”</span></td>
                 <td className="px-3 py-3"><a href={n.source_url} target="_blank" rel="noreferrer" className="inline-flex items-start gap-1 hover:underline">{n.source_title}<ArrowUpRight size={14} strokeWidth={1.5} className="mt-0.5 shrink-0" /></a></td>
                 <td className="px-3 py-3 capitalize">{n.confidence}</td>
@@ -139,20 +139,20 @@ export function Checks({ data, notes }: { data: RunData; notes: Note[] }) {
     <div className="mx-auto max-w-[720px] space-y-3 pb-16">
       {t && (
         <div className="mb-4 flex flex-wrap items-baseline gap-x-6 gap-y-1 rounded-xl bg-card px-4 py-3 hairline">
-          <p className="font-display text-[26px] tnum">{t.supported}/{t.total}</p>
-          <p className="text-[13px] text-ink2">cited sentences fully verified. {t.partial} partly supported, {t.unsupported} removed, {t.unverified} unverified.</p>
+          <p className="font-display text-[28px] tnum">{t.supported}/{t.total}</p>
+          <p className="text-[14px] text-ink2">cited sentences fully verified. {t.partial} partly supported, {t.unsupported} removed, {t.unverified} unverified.</p>
         </div>
       )}
       {sorted.map((v: Verdict, i) => (
         <SpotlightCard key={i} theme="light" className="rounded-xl! p-4! hairline">
           <div className="mb-2 flex items-center justify-between gap-3">
             <VerdictBadge v={v.verdict} delay={Math.min(i, 8) * 0.06} />
-            <span className="flex gap-1">{v.cited.map((id) => <span key={id} className="font-mono text-[12px] text-ink3">{id}</span>)}</span>
+            <span className="flex gap-1">{v.cited.map((id) => <span key={id} className="font-mono text-[13px] text-ink3">{id}</span>)}</span>
           </div>
-          <p className={`text-[15px] leading-6 ${v.verdict === "unsupported" ? "text-ink3 line-through" : ""}`}>{v.sentence}</p>
-          <p className="mt-2 text-[13px] leading-5 text-ink2">{v.reason}</p>
+          <p className={`text-[16px] leading-6 ${v.verdict === "unsupported" ? "text-ink3 line-through" : ""}`}>{v.sentence}</p>
+          <p className="mt-2 text-[14px] leading-5 text-ink2">{v.reason}</p>
           {v.cited.map((id) => byId[id] && (
-            <p key={id} className="mt-2 text-[13px] leading-5 text-ink3"><span className="mark">“{byId[id].quote}”</span></p>
+            <p key={id} className="mt-2 text-[14px] leading-5 text-ink3"><span className="mark">“{byId[id].quote}”</span></p>
           ))}
         </SpotlightCard>
       ))}
@@ -170,18 +170,18 @@ export function Review({ data }: { data: RunData }) {
       {rec?.status === "ok" && rec.direction && (
         <section className="rounded-lg bg-card p-5" style={{ border: "1.5px solid #e58aa9" }}>
           <p className="label">Recommended next step</p>
-          <h3 className="mt-1 font-display text-[26px] font-semibold leading-tight"><span className="mark">{rec.direction.title}</span></h3>
-          <p className="mt-1 text-[13px] text-ink2 tnum">Reviewer score {rec.total}/{rec.max_total}</p>
+          <h3 className="mt-1 font-display text-[28px] font-semibold leading-tight"><span className="mark">{rec.direction.title}</span></h3>
+          <p className="mt-1 text-[14px] text-ink2 tnum">Reviewer score {rec.total}/{rec.max_total}</p>
           {([["Why", rec.reasons], ["Objections addressed", rec.objections_overcome], ["What to do", rec.next_steps], ["Caveats", rec.caveats]] as const).map(([h, items]) =>
             items?.length ? (
-              <div key={h} className="mt-4"><p className="mb-1 text-[13px] font-medium">{h}</p>
-                <ul className="space-y-1 text-[14px] leading-6 text-ink2">{items.map((x, i) => <li key={i} className="pl-4 -indent-4">• {x}</li>)}</ul></div>
+              <div key={h} className="mt-4"><p className="mb-1 text-[14px] font-medium">{h}</p>
+                <ul className="space-y-1 text-[15px] leading-6 text-ink2">{items.map((x, i) => <li key={i} className="pl-4 -indent-4">• {x}</li>)}</ul></div>
             ) : null)}
         </section>
       )}
-      {rec && rec.status !== "ok" && <p className="rounded-xl bg-raised px-4 py-3 text-[14px] text-ink2">{rec.message ?? "No recommendation was made."}</p>}
+      {rec && rec.status !== "ok" && <p className="rounded-xl bg-raised px-4 py-3 text-[15px] text-ink2">{rec.message ?? "No recommendation was made."}</p>}
       <section>
-        <p className="mb-2 text-[13px] text-ink3">Options and reviewer scores</p>
+        <p className="mb-2 text-[14px] text-ink3">Options and reviewer scores</p>
         <div className="space-y-2">
           {directions.map((d) => {
             const total = Number((totals ?? {})[String(d.id)] ?? 0);
@@ -189,8 +189,8 @@ export function Review({ data }: { data: RunData }) {
             return (
               <SpotlightCard key={d.id} theme="light" className="rounded-xl! p-4! hairline">
                 <div className="flex items-start justify-between gap-4">
-                  <div><p className="text-[15px] font-medium">{d.title}</p><p className="text-[13px] leading-5 text-ink2">{d.rationale}</p></div>
-                  <p className="tnum text-[15px] font-medium">{total}</p>
+                  <div><p className="text-[16px] font-medium">{d.title}</p><p className="text-[14px] leading-5 text-ink2">{d.rationale}</p></div>
+                  <p className="tnum text-[16px] font-medium">{total}</p>
                 </div>
                 <div className="mt-3 h-1.5 rounded-full bg-raised"><div className="h-full rounded-full" style={{ width: `${(total / max) * 100}%`, background: win ? "var(--mark)" : "var(--ink-3)" }} /></div>
               </SpotlightCard>
@@ -199,14 +199,14 @@ export function Review({ data }: { data: RunData }) {
         </div>
       </section>
       <section>
-        <p className="mb-2 text-[13px] text-ink3">Reviewer notes</p>
+        <p className="mb-2 text-[14px] text-ink3">Reviewer notes</p>
         {critiques?.map((c) => (
           <SpotlightCard key={c.persona} theme="light" className="mb-2 rounded-xl! p-0! hairline">
-            <button onClick={() => setOpen(open === c.persona ? null : c.persona)} className="flex w-full items-center justify-between px-4 py-3 text-left text-[14px] font-medium">
+            <button onClick={() => setOpen(open === c.persona ? null : c.persona)} className="flex w-full items-center justify-between px-4 py-3 text-left text-[15px] font-medium">
               {c.persona}<ChevronDown size={16} strokeWidth={1.5} className={open === c.persona ? "rotate-180" : ""} />
             </button>
             {open === c.persona && (
-              <div className="space-y-3 border-t border-[var(--line)] px-4 py-3 text-[13px] leading-5">
+              <div className="space-y-3 border-t border-[var(--line)] px-4 py-3 text-[14px] leading-5">
                 {c.reviews.map((r) => (
                   <div key={r.direction}><p className="font-medium">{directions.find((d) => d.id === r.direction)?.title} <span className="tnum text-ink3">({r.score}/5)</span></p>
                     <p className="text-ink2">Objection: {r.objection}</p><p className="text-ink2">Strength: {r.strength}</p></div>

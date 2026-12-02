@@ -7,7 +7,7 @@ export default function Landing() {
     <main className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-20 border-b border-[var(--line)] bg-bg/90 backdrop-blur">
         <div className="mx-auto flex h-14 w-full max-w-[1200px] items-center justify-between px-6">
-          <span className="text-[17px] font-semibold tracking-tight">refero</span>
+          <span className="text-[18px] font-semibold tracking-tight">refero</span>
           <div className="flex items-center gap-6">
             <span className="label hidden sm:inline">Cited research</span>
             <Link href="/app" className="pill inline-flex h-9 items-center px-5 text-[13.5px]">Try now</Link>
@@ -23,20 +23,20 @@ export default function Landing() {
           <h1 className="rise mt-6 max-w-[760px] text-[44px] leading-[1.04] text-ink md:text-[64px]" style={{ animationDelay: "120ms" }}>
             Ask a research question. Check every claim.
           </h1>
-          <p className="rise mt-6 max-w-[560px] text-[18px] leading-[30px] text-ink2" style={{ animationDelay: "200ms" }}>
+          <p className="rise mt-6 max-w-[560px] text-[19px] leading-[30px] text-ink2" style={{ animationDelay: "200ms" }}>
             Refero reads paper abstracts, writes the review from saved quotes, and checks each sentence against the quote it cites. Claims it can&apos;t support are removed.
           </p>
           <div className="rise mt-8 flex items-center gap-6" style={{ animationDelay: "280ms" }}>
-            <Link href="/app" className="pill inline-flex h-12 items-center px-7 text-[15px] transition-transform hover:scale-[0.98]">Try now</Link>
-            <a href="#how" className="text-[14px] font-medium text-ink2 hover:text-ink">See how it works</a>
+            <Link href="/app" className="pill inline-flex h-12 items-center px-7 text-[16px] transition-transform hover:scale-[0.98]">Try now</Link>
+            <a href="#how" className="text-[15px] font-medium text-ink2 hover:text-ink">See how it works</a>
           </div>
         </div>
       </section>
 
       <section id="how" className="mx-auto w-full max-w-[1200px] px-6 py-24">
         <p className="label">One run, start to finish</p>
-        <h2 className="mt-3 max-w-[640px] text-[34px] leading-[1.1] md:text-[44px]">From question to claims you can check</h2>
-        <p className="mt-4 max-w-[560px] text-[17px] leading-[28px] text-ink2">You approve the plan first. Then Refero searches, saves exact quotes, writes, and verifies.</p>
+        <h2 className="mt-3 max-w-[640px] text-[36px] leading-[1.1] md:text-[44px]">From question to claims you can check</h2>
+        <p className="mt-4 max-w-[560px] text-[18px] leading-[28px] text-ink2">You approve the plan first. Then Refero searches, saves exact quotes, writes, and verifies.</p>
         <div className="mt-12"><LandingVisual /></div>
       </section>
 
