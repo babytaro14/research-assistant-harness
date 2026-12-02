@@ -1,25 +1,26 @@
 @import "tailwindcss";
 
-/* Palette and type follow the measured values on trystudio.ai: charcoal #141414, surface #1c1c1f,
-   warm off-white text, one orange accent, Geist 600 with tight tracking, Geist Mono labels. */
+/* Layout and type follow trystudio.ai (Geist 600 with tight tracking, Geist Mono labels, hairline cards, pill buttons).
+   Palette: white and baby pink with a dark plum ink. */
 :root {
-  --bg: #141414;
-  --app-bg: #141414;
-  --card: #1c1c1f;
-  --raised: rgba(240, 237, 230, 0.06);
-  --ink: rgba(240, 237, 230, 0.92);
-  --ink-2: rgba(240, 237, 230, 0.66);
-  --ink-3: rgba(240, 237, 230, 0.5);
-  --line: rgba(240, 237, 230, 0.14);
-  --mark: #f0763a;
-  --mark-soft: rgba(240, 118, 58, 0.28);
-  --on-mark: #16110d;
-  --ok: #7fd1a6;
-  --ok-soft: rgba(127, 209, 166, 0.12);
-  --bad: #f0707a;
-  --bad-soft: rgba(240, 112, 122, 0.12);
-  --warn: #f3b25b;
-  --warn-soft: rgba(243, 178, 91, 0.12);
+  --bg: #fff7f9;
+  --app-bg: #ffffff;
+  --card: #ffffff;
+  --raised: #fdeef2;
+  --ink: #2a1f24;
+  --ink-2: rgba(42, 31, 36, 0.68);
+  --ink-3: rgba(42, 31, 36, 0.5);
+  --line: rgba(42, 31, 36, 0.12);
+  --mark: #f5b8cb;
+  --mark-soft: rgba(245, 184, 203, 0.55);
+  --mark-ink: #b0446a;
+  --on-mark: #3a1826;
+  --ok: #2e7d5b;
+  --ok-soft: rgba(46, 125, 91, 0.1);
+  --bad: #c2415d;
+  --bad-soft: rgba(194, 65, 93, 0.09);
+  --warn: #9a6410;
+  --warn-soft: rgba(201, 138, 28, 0.13);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -40,13 +41,13 @@
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
-html { background: var(--bg); color: var(--ink); color-scheme: dark; }
+html { background: var(--bg); color: var(--ink); color-scheme: light; }
 body { font-family: var(--font-space), system-ui, sans-serif; font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; background: var(--bg); color: var(--ink); }
 ::selection { background: var(--mark-soft); }
 button { cursor: pointer; font: inherit; }
 :focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
 textarea, input, select { color: var(--ink); font: inherit; }
-select option { background: #1c1c1f; }
+select option { background: #ffffff; }
 
 h1, h2, .font-display { font-weight: 600; letter-spacing: -0.025em; }
 .label { font-family: var(--font-jetbrains), ui-monospace, monospace; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
@@ -54,14 +55,14 @@ h1, h2, .font-display { font-weight: 600; letter-spacing: -0.025em; }
 .hairline { border: 1px solid var(--line); }
 .tnum { font-variant-numeric: tabular-nums; }
 .grid-bg {
-  background-image: linear-gradient(rgba(240,237,230,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(240,237,230,0.045) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(42,31,36,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(42,31,36,0.05) 1px, transparent 1px);
   background-size: 75px 75px;
 }
 .pill { border-radius: 9999px; background: var(--mark); color: var(--on-mark); font-weight: 600; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes lit { from { background: rgba(240,237,230,0.06); color: var(--ink-3); } to { background: var(--mark); color: var(--on-mark); } }
+@keyframes lit { from { background: var(--raised); color: var(--ink-3); } to { background: var(--mark); color: var(--on-mark); } }
 @keyframes strike { from { text-decoration-color: transparent; } to { text-decoration-color: var(--bad); } }
 .rise { animation: rise 500ms var(--ease) both; }
 .lit { animation: lit 300ms var(--ease) both; }

@@ -19,14 +19,14 @@ export function RealityMap() {
       style={{ maskImage: "linear-gradient(90deg, transparent 0%, transparent 48%, #000 82%)", WebkitMaskImage: "linear-gradient(90deg, transparent 0%, transparent 48%, #000 82%)" }}>
       {X.map((x, i) => (
         <g key={x}>
-          <line x1={x} y1="60" x2={x} y2="720" stroke="rgba(240,237,230,0.06)" />
-          <text x={x} y="56" textAnchor="middle" fill="rgba(240,237,230,0.35)" fontSize="11" fontFamily="var(--font-jetbrains), monospace" letterSpacing="1">{`0${i + 1} ${LABELS[i].toUpperCase()}`}</text>
+          <line x1={x} y1="60" x2={x} y2="720" stroke="rgba(42,31,36,0.07)" />
+          <text x={x} y="56" textAnchor="middle" fill="rgba(42,31,36,0.4)" fontSize="11" fontFamily="var(--font-jetbrains), monospace" letterSpacing="1">{`0${i + 1} ${LABELS[i].toUpperCase()}`}</text>
         </g>
       ))}
-      {GREY.map((d, i) => <path key={i} d={d} fill="none" stroke="rgba(240,237,230,0.16)" strokeWidth="1.2" />)}
-      {X.map((x) => [300, 380, 520].map((y) => <circle key={`${x}${y}`} cx={x} cy={y} r="2.5" fill="rgba(240,237,230,0.3)" />))}
-      <path d={ORANGE} fill="none" stroke="var(--mark)" strokeWidth="2" className="draw" style={{ ["--len" as string]: 1100 }} />
-      <circle cx="880" cy="400" r="6" fill="var(--mark)" className="rise" style={{ animationDelay: "2400ms" }} />
+      {GREY.map((d, i) => <path key={i} d={d} fill="none" stroke="rgba(42,31,36,0.16)" strokeWidth="1.2" />)}
+      {X.map((x) => [300, 380, 520].map((y) => <circle key={`${x}${y}`} cx={x} cy={y} r="2.5" fill="rgba(42,31,36,0.28)" />))}
+      <path d={ORANGE} fill="none" stroke="#e58aa9" strokeWidth="2.5" className="draw" style={{ ["--len" as string]: 1100 }} />
+      <circle cx="880" cy="400" r="7" fill="#e58aa9" className="rise" style={{ animationDelay: "2400ms" }} />
     </svg>
   );
 }
