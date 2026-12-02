@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f7f4ee;
+  --app-bg: #fbfaf7;
+  --card: #fdfbf7;
+  --raised: #efe9df;
+  --ink: #1f1b16;
+  --ink-2: #5e554a;
+  --ink-3: #7b7266;
+  --line: rgba(31, 27, 22, 0.1);
+  --mark: #f2c94c;
+  --mark-soft: rgba(242, 201, 76, 0.38);
+  --mark-ink: #6f5200;
+  --ok: #3f6b4f;
+  --ok-soft: #e6efe8;
+  --bad: #9a3b2e;
+  --bad-soft: #f5e6e2;
+  --warn: #7a5b00;
+  --warn-soft: #f6edd0;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-app: var(--app-bg);
+  --color-card: var(--card);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink-2);
+  --color-ink3: var(--ink-3);
+  --color-line: var(--line);
+  --color-mark: var(--mark);
+  --color-ok: var(--ok);
+  --color-bad: var(--bad);
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html, body { background: var(--bg); color: var(--ink); }
+body { font-family: var(--font-sans); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--mark-soft); }
+button { cursor: pointer; font: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.mark { background: linear-gradient(transparent 52%, var(--mark-soft) 52%); padding: 0 2px; }
+.hairline { border: 1px solid var(--line); }
+.tnum { font-variant-numeric: tabular-nums; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes sweep { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+@keyframes lit { from { background: var(--raised); color: var(--ink-3); } to { background: var(--ink); color: var(--card); } }
+@keyframes strike { from { text-decoration-color: transparent; } to { text-decoration-color: var(--bad); } }
+.rise { animation: rise 400ms var(--ease) both; }
+.sweep { background-image: linear-gradient(var(--mark-soft), var(--mark-soft)); background-repeat: no-repeat; background-position: 0 85%; background-size: 0% 45%; animation: sweep 500ms var(--ease) both; }
+.lit { animation: lit 300ms var(--ease) both; }
+.struck { text-decoration: line-through; text-decoration-color: transparent; animation: strike 300ms var(--ease) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .sweep, .lit, .struck { animation-duration: 1ms; animation-delay: 0ms !important; }
+}
