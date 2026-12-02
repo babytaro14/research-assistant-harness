@@ -247,6 +247,7 @@ export default function Constellation() {
     let disposed = false;
     let raf = 0;
     let composer: any = null;
+    const starLayers: { g: any; m: any; pts: any }[] = [];
 
     // WebGL check
     try {
@@ -320,7 +321,16 @@ export default function Constellation() {
         .onEngineStop(() => {
           if (fitted) return;
           fitted = true;
-          fg.zoomToFit(1200, 40);
+          // clamped fit: distance from the graph's own extent, never closer than 260 or farther than 900
+          try {
+            const b = fg.getGraphBbox?.();
+            if (b) {
+              const cx = (b.x[0] + b.x[1]) / 2, cy = (b.y[0] + b.y[1]) / 2, cz = (b.z[0] + b.z[1]) / 2;
+              const radius = Math.max(b.x[1] - b.x[0], b.y[1] - b.y[0], b.z[1] - b.z[0]) / 2;
+              const dist = Math.min(900, Math.max(230, radius * 2.4));
+              fg.cameraPosition({ x: cx, y: cy, z: cz + dist }, { x: cx, y: cy, z: cz }, 1200);
+            } else fg.cameraPosition({ x: 0, y: 0, z: 420 }, { x: 0, y: 0, z: 0 }, 1200);
+          } catch { fg.cameraPosition({ x: 0, y: 0, z: 420 }, { x: 0, y: 0, z: 0 }, 1200); }
           setTimeout(() => {
             const p = fg.cameraPosition();
             homeRef.current = Math.hypot(p.x, p.y, p.z);
@@ -344,13 +354,40 @@ export default function Constellation() {
         });
 
       // bloom
-      const bloom = new UnrealBloomPass(new THREE.Vector2(el.clientWidth, el.clientHeight), 0.9, 0.5, 0.12);
+      const bloom = new UnrealBloomPass(new THREE.Vector2(el.clientWidth, el.clientHeight), 0.45, 0.4, 0.3);
       composer = fg.postProcessingComposer();
       composer.addPass(bloom);
+
+      // ambient starfield: decorative only (not data). A faint shell around the graph so the camera orbit reads as a sphere.
+      {
+        let seed = 7;
+        const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+        const layer = (count: number, rMin: number, rMax: number, size: number, color: number, opacity: number) => {
+          const pos = new Float32Array(count * 3);
+          for (let i = 0; i < count; i++) {
+            const u = rnd() * 2 - 1, th = rnd() * Math.PI * 2, r = rMin + rnd() * (rMax - rMin), k = Math.sqrt(1 - u * u);
+            pos[i * 3] = r * k * Math.cos(th); pos[i * 3 + 1] = r * u; pos[i * 3 + 2] = r * k * Math.sin(th);
+          }
+          const g = new THREE.BufferGeometry();
+          g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+          const m = new THREE.PointsMaterial({ size, color, transparent: true, opacity, depthWrite: false, sizeAttenuation: false });
+          const pts = new THREE.Points(g, m);
+          pts.raycast = () => {}; // never hoverable or clickable
+          fg.scene().add(pts);
+          starLayers.push({ g, m, pts });
+        };
+        {
+        layer(1400, 900, 1500, 1.6, 0xcfe0ff, 0.7);
+        layer(260, 800, 1400, 2.6, 0xf0abfc, 0.55);
+        layer(180, 800, 1400, 2.4, 0x5eead4, 0.5);
+        }
+      }
 
       // camera + rotation
       fg.cameraPosition({ x: 0, y: 0, z: 420 });
       const controls: any = fg.controls();
+      controls.minDistance = 120;
+      controls.maxDistance = 1000;
       controls.autoRotateSpeed = 1.0; // ~60 s per revolution
       controls.autoRotate = motionRef.current;
       controls.addEventListener("start", pauseRotate);
@@ -378,6 +415,8 @@ export default function Constellation() {
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
+      for (const l of starLayers) { l.pts.removeFromParent?.(); l.g.dispose(); l.m.dispose(); }
+      starLayers.length = 0;
       window.removeEventListener("resize", onResize);
       if (idleTimer.current) clearTimeout(idleTimer.current);
       const fg = fgRef.current;
@@ -556,7 +595,7 @@ export default function Constellation() {
           </div>
         )}
         <h1 className="cst-headline">{data?.question || "Loading constellation…"}</h1>
-        <p className="cst-caption">Every point is a verified quote. Similar ideas sit close together.</p>
+        <p className="cst-caption">Every bright point is a verified quote. Similar ideas sit close together. The faint stars are decoration.</p>
         <div className="cst-row">
           {sample && <span className="cst-chip cst-sample" title="Placeholder dataset, not from a real run">Sample data</span>}
           {note && <span className="cst-mono" style={{ fontSize: 11, opacity: 0.6 }}>{note}</span>}
