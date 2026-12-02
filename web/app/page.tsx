@@ -20,7 +20,7 @@ export default function Landing() {
         </BlurFade>
         <BlurFade delay={0.15}>
           <p className="mt-6 max-w-xl text-[18px] leading-[28px] text-ink2">
-            Ask a question. Refero reads the papers, writes the review, and checks every sentence against its source quote.
+            Ask a question. Refero reads paper abstracts, writes the review, and checks every sentence against its source quote.
           </p>
         </BlurFade>
         <BlurFade delay={0.25}>

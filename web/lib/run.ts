@@ -94,6 +94,7 @@ export function useRun() {
         body: JSON.stringify({ question, mode: "papers" }) });
       if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || `Server returned ${r.status}`);
       const { run_id } = await r.json();
+      rememberRun(run_id);
       attach(run_id);
       return run_id as string;
     } catch (e: any) {
@@ -113,6 +114,14 @@ export function useRun() {
 }
 
 export type RecentRun = { run_id: string; question: string; t: number; mock: boolean };
+const KEY = "refero.runs";
+export function rememberRun(id: string) {
+  try { const ids: string[] = JSON.parse(localStorage.getItem(KEY) || "[]"); localStorage.setItem(KEY, JSON.stringify([id, ...ids.filter((x) => x !== id)].slice(0, 50))); } catch { /* storage unavailable */ }
+}
+/** Only this browser's own runs are listed; the server list is filtered by ids kept locally. */
 export async function fetchRecents(): Promise<RecentRun[]> {
-  try { const r = await fetch(`${API}/runs`); return r.ok ? await r.json() : []; } catch { return []; }
+  let mine: string[] = [];
+  try { mine = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; }
+  if (!mine.length) return [];
+  try { const r = await fetch(`${API}/runs`); const all: RecentRun[] = r.ok ? await r.json() : []; return all.filter((x) => mine.includes(x.run_id)); } catch { return []; }
 }
