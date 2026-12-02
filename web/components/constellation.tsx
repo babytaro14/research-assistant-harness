@@ -248,6 +248,7 @@ export default function Constellation() {
     let raf = 0;
     let composer: any = null;
     const starLayers: { g: any; m: any; pts: any }[] = [];
+    let buildSphere: (cx: number, cy: number, cz: number, R: number) => void = () => {};
 
     // WebGL check
     try {
@@ -327,7 +328,9 @@ export default function Constellation() {
             if (b) {
               const cx = (b.x[0] + b.x[1]) / 2, cy = (b.y[0] + b.y[1]) / 2, cz = (b.z[0] + b.z[1]) / 2;
               const radius = Math.max(b.x[1] - b.x[0], b.y[1] - b.y[0], b.z[1] - b.z[0]) / 2;
-              const dist = Math.min(900, Math.max(230, radius * 2.4));
+              const R = Math.max(150, radius * 1.7);
+              buildSphere(cx, cy, cz, R);
+              const dist = Math.min(1200, Math.max(420, R * 3.0));
               fg.cameraPosition({ x: cx, y: cy, z: cz + dist }, { x: cx, y: cy, z: cz }, 1200);
             } else fg.cameraPosition({ x: 0, y: 0, z: 420 }, { x: 0, y: 0, z: 0 }, 1200);
           } catch { fg.cameraPosition({ x: 0, y: 0, z: 420 }, { x: 0, y: 0, z: 0 }, 1200); }
@@ -358,36 +361,43 @@ export default function Constellation() {
       composer = fg.postProcessingComposer();
       composer.addPass(bloom);
 
-      // ambient starfield: decorative only (not data). A faint shell around the graph so the camera orbit reads as a sphere.
-      {
-        let seed = 7;
+      // Decorative sphere (NOT data): pseudo points on and inside a ball, joined by faint proximity lines.
+      // They cannot be hovered or clicked. Real nodes are the bright ones; the caption says so.
+      buildSphere = (cx: number, cy: number, cz: number, R: number) => {
+        for (const l of starLayers) { l.pts.removeFromParent?.(); l.g.dispose(); l.m.dispose(); }
+        starLayers.length = 0;
+        let seed = 11;
         const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
-        const layer = (count: number, rMin: number, rMax: number, size: number, color: number, opacity: number) => {
-          const pos = new Float32Array(count * 3);
-          for (let i = 0; i < count; i++) {
-            const u = rnd() * 2 - 1, th = rnd() * Math.PI * 2, r = rMin + rnd() * (rMax - rMin), k = Math.sqrt(1 - u * u);
-            pos[i * 3] = r * k * Math.cos(th); pos[i * 3 + 1] = r * u; pos[i * 3 + 2] = r * k * Math.sin(th);
-          }
-          const g = new THREE.BufferGeometry();
-          g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-          const m = new THREE.PointsMaterial({ size, color, transparent: true, opacity, depthWrite: false, sizeAttenuation: false });
-          const pts = new THREE.Points(g, m);
-          pts.raycast = () => {}; // never hoverable or clickable
-          fg.scene().add(pts);
-          starLayers.push({ g, m, pts });
-        };
-        {
-        layer(1400, 900, 1500, 1.6, 0xcfe0ff, 0.7);
-        layer(260, 800, 1400, 2.6, 0xf0abfc, 0.55);
-        layer(180, 800, 1400, 2.4, 0x5eead4, 0.5);
+        const N = 700, pts: number[][] = [];
+        for (let i = 0; i < N; i++) {
+          const u = rnd() * 2 - 1, th = rnd() * Math.PI * 2, k = Math.sqrt(1 - u * u);
+          const r = i % 5 < 2 ? R : R * Math.cbrt(rnd()); // ~40% on the surface so the outline reads, the rest fill the volume
+          pts.push([cx + r * k * Math.cos(th), cy + r * u, cz + r * k * Math.sin(th)]);
         }
-      }
+        const maxD = R * 0.34, maxLinks = 10, counts = new Array(N).fill(0), seg: number[] = [];
+        for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+          if (counts[i] >= maxLinks || counts[j] >= maxLinks) continue;
+          const dx = pts[i][0] - pts[j][0], dy = pts[i][1] - pts[j][1], dz = pts[i][2] - pts[j][2];
+          if (dx * dx + dy * dy + dz * dz < maxD * maxD) { seg.push(...pts[i], ...pts[j]); counts[i]++; counts[j]++; }
+        }
+        const pg = new THREE.BufferGeometry();
+        pg.setAttribute("position", new THREE.BufferAttribute(new Float32Array(pts.flat()), 3));
+        const pm = new THREE.PointsMaterial({ size: 2.2, color: 0xa9bdff, transparent: true, opacity: 0.7, depthWrite: false, sizeAttenuation: false });
+        const points = new THREE.Points(pg, pm);
+        const lg = new THREE.BufferGeometry();
+        lg.setAttribute("position", new THREE.BufferAttribute(new Float32Array(seg), 3));
+        const lm = new THREE.LineBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.14, depthWrite: false });
+        const lines = new THREE.LineSegments(lg, lm);
+        for (const o of [points, lines]) { o.raycast = () => {}; fg.scene().add(o); }
+        starLayers.push({ g: pg, m: pm, pts: points }, { g: lg, m: lm, pts: lines });
+      };
+      buildSphere(0, 0, 0, 190);
 
       // camera + rotation
       fg.cameraPosition({ x: 0, y: 0, z: 420 });
       const controls: any = fg.controls();
       controls.minDistance = 120;
-      controls.maxDistance = 1000;
+      controls.maxDistance = 1600;
       controls.autoRotateSpeed = 1.0; // ~60 s per revolution
       controls.autoRotate = motionRef.current;
       controls.addEventListener("start", pauseRotate);
@@ -595,7 +605,7 @@ export default function Constellation() {
           </div>
         )}
         <h1 className="cst-headline">{data?.question || "Loading constellation…"}</h1>
-        <p className="cst-caption">Every bright point is a verified quote. Similar ideas sit close together. The faint stars are decoration.</p>
+        <p className="cst-caption">Bright points are verified quotes; similar ideas sit close together. The faint sphere of dots and lines is decoration.</p>
         <div className="cst-row">
           {sample && <span className="cst-chip cst-sample" title="Placeholder dataset, not from a real run">Sample data</span>}
           {note && <span className="cst-mono" style={{ fontSize: 11, opacity: 0.6 }}>{note}</span>}
