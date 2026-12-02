@@ -75,16 +75,27 @@ export function useRun() {
     es.current?.close();
     seen.current = -1;
     setState({ ...empty, id });
-    const src = new EventSource(`${API}/runs/${id}/events`);
-    es.current = src;
-    src.onmessage = (m) => {
-      const ev = JSON.parse(m.data);
-      if (ev.i <= seen.current) return;
-      seen.current = ev.i;
-      setState((s) => reduce(s, ev));
-      if (ev.type === "done" || ev.type === "error") src.close();
+    // Polling (not EventSource): works through tunnels and proxies that buffer or drop server-sent events.
+    let stopped = false;
+    es.current = { close: () => { stopped = true; } } as unknown as EventSource;
+    const tick = async () => {
+      if (stopped) return;
+      try {
+        const r = await fetch(`${API}/runs/${id}/poll?after=${seen.current}`);
+        if (r.ok) {
+          const { events, finished } = await r.json();
+          for (const ev of events) {
+            if (ev.i <= seen.current) continue;
+            seen.current = ev.i;
+            setState((s) => reduce(s, ev));
+            if (ev.type === "done" || ev.type === "error") stopped = true;
+          }
+          if (finished) stopped = true;
+        }
+      } catch { /* retry on the next tick */ }
+      if (!stopped) setTimeout(tick, 1000);
     };
-    src.onerror = () => { /* browser retries; events are deduplicated by index */ };
+    tick();
   }, []);
 
   const start = useCallback(async (question: string) => {

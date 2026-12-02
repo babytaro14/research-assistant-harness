@@ -234,6 +234,16 @@ def events(run_id: str, after: int = -1):
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
+@app.get("/runs/{run_id}/poll")
+def poll(run_id: str, after: int = -1):
+    """Plain JSON polling for hosts/tunnels that buffer or drop server-sent events."""
+    s = _load(run_id)
+    with s.cond:
+        evs = s.events[after + 1:]
+        done = s.finished
+    return {"events": evs, "finished": done and not evs}
+
+
 @app.post("/runs/{run_id}/approval")
 def approval(run_id: str, body: Decision):
     s = SESSIONS.get(run_id)
