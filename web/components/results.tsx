@@ -3,7 +3,6 @@ import React, { useMemo, useState } from "react";
 import { Check, X, ArrowUpRight, ChevronDown } from "lucide-react";
 import { motion } from "motion/react";
 import SpotlightCard from "@/components/SpotlightCard";
-import StarBorder from "@/components/StarBorder";
 import type { Note, RunData, Verdict } from "@/lib/run";
 
 const VERDICT: Record<string, { label: string; fg: string; bg: string }> = {
@@ -169,16 +168,16 @@ export function Review({ data }: { data: RunData }) {
   return (
     <div className="mx-auto max-w-[720px] space-y-6 pb-16">
       {rec?.status === "ok" && rec.direction && (
-        <StarBorder as="div" theme="dark" color="#5eead4" className="block! w-full p-5! text-left!">
-          <p className="text-[13px] text-ink3">Recommended next step</p>
-          <h3 className="mt-1 font-display text-[24px] leading-tight"><span className="mark">{rec.direction.title}</span></h3>
+        <section className="rounded-lg bg-card p-5" style={{ border: "1px solid var(--mark)" }}>
+          <p className="label">Recommended next step</p>
+          <h3 className="mt-1 font-display text-[26px] font-semibold leading-tight"><span className="mark">{rec.direction.title}</span></h3>
           <p className="mt-1 text-[13px] text-ink2 tnum">Reviewer score {rec.total}/{rec.max_total}</p>
           {([["Why", rec.reasons], ["Objections addressed", rec.objections_overcome], ["What to do", rec.next_steps], ["Caveats", rec.caveats]] as const).map(([h, items]) =>
             items?.length ? (
               <div key={h} className="mt-4"><p className="mb-1 text-[13px] font-medium">{h}</p>
                 <ul className="space-y-1 text-[14px] leading-6 text-ink2">{items.map((x, i) => <li key={i} className="pl-4 -indent-4">• {x}</li>)}</ul></div>
             ) : null)}
-        </StarBorder>
+        </section>
       )}
       {rec && rec.status !== "ok" && <p className="rounded-xl bg-raised px-4 py-3 text-[14px] text-ink2">{rec.message ?? "No recommendation was made."}</p>}
       <section>

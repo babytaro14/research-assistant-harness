@@ -1,47 +1,47 @@
 import Link from "next/link";
-import { BlurFade } from "@/components/ui/blur-fade";
-import DecryptedText from "@/components/DecryptedText";
 import { LandingVisual } from "@/components/landing-visual";
+import { RealityMap } from "@/components/reality-map";
 
 export default function Landing() {
   return (
-    <main className="flex min-h-screen flex-col overflow-hidden">
-      <header className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between px-6">
-        <span className="font-display text-[22px] font-medium">Refero</span>
-        <Link href="/app" className="rounded-lg px-3.5 py-1.5 text-[14px] font-medium text-ink2 hover:bg-raised">
-          Try now
-        </Link>
+    <main className="flex min-h-screen flex-col">
+      <header className="sticky top-0 z-20 border-b border-[var(--line)] bg-bg/90 backdrop-blur">
+        <div className="mx-auto flex h-14 w-full max-w-[1200px] items-center justify-between px-6">
+          <span className="text-[17px] font-semibold tracking-tight">refero</span>
+          <div className="flex items-center gap-6">
+            <span className="label hidden sm:inline">Cited research</span>
+            <Link href="/app" className="pill inline-flex h-9 items-center px-5 text-[13.5px]">Try now</Link>
+          </div>
+        </div>
       </header>
 
-      <section className="mx-auto flex w-full max-w-[1200px] flex-col items-center px-6 pt-20 text-center md:pt-24">
-        <BlurFade delay={0.05}>
-          <h1 className="font-display text-[44px] font-normal leading-[1.05] text-ink md:text-[68px]">
-            <DecryptedText text="Research you can check" animateOn="view" speed={45} maxIterations={10} sequential />
+      <section className="grid-bg relative overflow-hidden border-b border-[var(--line)]">
+        <RealityMap />
+        <div className="relative mx-auto flex min-h-[620px] w-full max-w-[1200px] flex-col justify-center px-6 py-24">
+          <p className="label rise">Report map // every claim traced</p>
+          <p className="label rise mt-1" style={{ animationDelay: "60ms" }}>Sources: Semantic Scholar + OpenAlex</p>
+          <h1 className="rise mt-6 max-w-[760px] text-[44px] leading-[1.04] text-ink md:text-[64px]" style={{ animationDelay: "120ms" }}>
+            Ask a research question. Check every claim.
           </h1>
-        </BlurFade>
-        <BlurFade delay={0.15}>
-          <p className="mt-6 max-w-xl text-[18px] leading-[28px] text-ink2">
-            Ask a question. Refero reads paper abstracts, writes the review, and checks every sentence against its source quote.
+          <p className="rise mt-6 max-w-[560px] text-[18px] leading-[30px] text-ink2" style={{ animationDelay: "200ms" }}>
+            Refero reads paper abstracts, writes the review from saved quotes, and checks each sentence against the quote it cites. Claims it can&apos;t support are removed.
           </p>
-        </BlurFade>
-        <BlurFade delay={0.25}>
-          <Link
-            href="/app"
-            className="mt-8 inline-flex h-12 items-center rounded-[10px] bg-mark px-6 text-[15px] font-medium text-card transition-transform hover:scale-[0.98]"
-          >
-            Try now
-          </Link>
-        </BlurFade>
+          <div className="rise mt-8 flex items-center gap-6" style={{ animationDelay: "280ms" }}>
+            <Link href="/app" className="pill inline-flex h-12 items-center px-7 text-[15px] transition-transform hover:scale-[0.98]">Try now</Link>
+            <a href="#how" className="text-[14px] font-medium text-ink2 hover:text-ink">See how it works</a>
+          </div>
+        </div>
       </section>
 
-      <section className="px-6 pb-24 pt-20">
-        <BlurFade delay={0.35}>
-          <LandingVisual />
-        </BlurFade>
+      <section id="how" className="mx-auto w-full max-w-[1200px] px-6 py-24">
+        <p className="label">One run, start to finish</p>
+        <h2 className="mt-3 max-w-[640px] text-[34px] leading-[1.1] md:text-[44px]">From question to claims you can check</h2>
+        <p className="mt-4 max-w-[560px] text-[17px] leading-[28px] text-ink2">You approve the plan first. Then Refero searches, saves exact quotes, writes, and verifies.</p>
+        <div className="mt-12"><LandingVisual /></div>
       </section>
 
-      <footer className="mx-auto mt-auto w-full max-w-[1200px] px-6 pb-8 text-[13px] text-ink3">
-        Papers from Semantic Scholar and OpenAlex. Built for roadtoycmu.
+      <footer className="mx-auto mt-auto w-full max-w-[1200px] border-t border-[var(--line)] px-6 py-6">
+        <p className="label">Built for roadtoycmu</p>
       </footer>
     </main>
   );

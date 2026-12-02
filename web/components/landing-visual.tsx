@@ -20,10 +20,10 @@ function Chip({ n, quote, source }: { n: number; quote: string; source: string }
 export function LandingVisual() {
   return (
     <div className="mx-auto w-full max-w-[1040px]">
-      <ol className="mb-5 flex flex-wrap items-center justify-center gap-2" aria-label="How a Refero run proceeds">
+      <ol className="mb-5 flex flex-wrap items-center gap-2" aria-label="How a Refero run proceeds">
         {STEPS.map((s, i) => (
           <li key={s} className="flex items-center gap-2">
-            <span className="lit rounded-lg px-3 py-1.5 text-[13px] font-medium" style={{ animationDelay: `${600 + i * 450}ms` }}>
+            <span className="lit label rounded-full px-3 py-1.5" style={{ animationDelay: `${600 + i * 450}ms` }}>
               {s}
             </span>
             {i < STEPS.length - 1 && <span className="h-px w-5 bg-[var(--line)]" aria-hidden />}
@@ -31,12 +31,12 @@ export function LandingVisual() {
         ))}
       </ol>
 
-      <div className="grid overflow-hidden rounded-2xl bg-card hairline md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <div className="grid overflow-hidden rounded-lg bg-card hairline md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <div className="border-b border-[var(--line)] p-6 md:border-b-0 md:border-r">
-          <p className="mb-3 text-[13px] text-ink3">Your question</p>
-          <p className="font-display text-[22px] leading-snug text-ink">Does method X beat the baseline, and at what cost?</p>
+          <p className="label mb-3">Your question</p>
+          <p className="font-display text-[22px] font-semibold leading-snug text-ink">Does method X beat the baseline, and at what cost?</p>
           <div className="mt-8 space-y-2 text-[13px] text-ink2">
-            <p className="text-ink3">Refero found</p>
+            <p className="label">Refero found</p>
             <p className="tnum">4 findings, each saved with its exact quote</p>
             <p className="tnum">3 sentences written from those quotes</p>
             <p className="tnum">1 sentence removed</p>
@@ -45,8 +45,8 @@ export function LandingVisual() {
 
         <div className="p-6">
           <div className="mb-3 flex items-center justify-between">
-            <p className="text-[13px] text-ink3">Report</p>
-            <p className="text-[12px] text-ink3">Illustration with placeholder sources</p>
+            <p className="label">Report</p>
+            <p className="label">Illustration, placeholder sources</p>
           </div>
           <div className="space-y-4 text-[15px] leading-7 text-ink">
             <p className="rise" style={{ animationDelay: "1200ms" }}>

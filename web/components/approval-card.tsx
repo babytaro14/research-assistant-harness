@@ -14,7 +14,7 @@ export function ApprovalCard({ a, step, onDecide }: {
   const clean = items.map((s) => s.trim()).filter(Boolean);
 
   return (
-    <section className="rise overflow-hidden rounded-2xl bg-card hairline" aria-label="Approval needed">
+    <section className="rise overflow-hidden rounded-lg bg-card hairline" aria-label="Approval needed">
       <header className="flex items-center justify-between border-b border-[var(--line)] bg-app px-5 py-3 text-[13px] text-ink2">
         <span>{step}</span>
         <button onClick={() => onDecide({ decision: "stop" })} className="text-ink3 hover:text-ink">Stop run</button>
@@ -59,7 +59,7 @@ export function ApprovalCard({ a, step, onDecide }: {
         ) : <span />}
         <button disabled={!clean.length}
           onClick={() => onDecide(edited ? { decision: "edit", items: clean } : { decision: "approve" })}
-          className="h-9 rounded-lg bg-mark px-4 text-[14px] font-medium text-card disabled:opacity-40">
+          className="h-9 rounded-full bg-mark px-5 text-[14px] font-semibold text-[var(--on-mark)] disabled:opacity-40">
           {edited ? "Approve edits" : "Approve"}
         </button>
       </footer>

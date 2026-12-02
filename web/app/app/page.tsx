@@ -4,8 +4,6 @@ import { useEffect, useState } from "react";
 import { ArrowUp, ChevronDown, Plus, TriangleAlert } from "lucide-react";
 import { motion } from "motion/react";
 import CountUp from "@/components/CountUp";
-import DecryptedText from "@/components/DecryptedText";
-import Aurora from "@/components/Aurora";
 import { fetchRecents, STAGES, STAGE_LABEL, useRun, type RecentRun } from "@/lib/run";
 import { ApprovalCard } from "@/components/approval-card";
 import { Checks, Evidence, Report, Review } from "@/components/results";
@@ -36,7 +34,7 @@ export default function AppPage() {
   const step = s.approval?.stage === "plan" ? "Step 2 of 2" : "Step 1 of 2";
 
   const composer = (
-    <form onSubmit={(e) => { e.preventDefault(); submit(q); }} className="w-full overflow-hidden rounded-2xl bg-card shadow-[0_1px_2px_rgba(0,0,0,0.05)] hairline">
+    <form onSubmit={(e) => { e.preventDefault(); submit(q); }} className="w-full overflow-hidden rounded-xl bg-card hairline">
       <div className="relative border-b border-[var(--line)] px-3 py-2">
         <button type="button" onClick={() => setMode(!mode)} className="inline-flex h-8 items-center gap-2 rounded-lg px-2 text-[13px] font-medium text-ink2 hover:bg-raised">
           Papers<ChevronDown size={14} strokeWidth={1.5} />
@@ -53,7 +51,7 @@ export default function AppPage() {
         placeholder={s.started ? "Ask a new question" : "Ask a research question"} aria-label="Research question"
         className="block w-full resize-none bg-transparent px-4 py-3 text-[15px] leading-6 outline-none placeholder:text-ink3" />
       <div className="flex justify-end px-3 pb-3">
-        <button type="submit" disabled={!q.trim() || running} aria-label="Send" className="flex h-9 w-9 items-center justify-center rounded-lg bg-mark text-card disabled:opacity-30">
+        <button type="submit" disabled={!q.trim() || running} aria-label="Send" className="flex h-9 w-9 items-center justify-center rounded-full bg-mark text-[var(--on-mark)] disabled:opacity-30">
           <ArrowUp size={18} strokeWidth={1.5} />
         </button>
       </div>
@@ -62,17 +60,12 @@ export default function AppPage() {
 
   return (
     <div className="relative flex h-screen">
-      {!calm && (
-        <div className="pointer-events-none fixed inset-0 z-0 opacity-30" aria-hidden>
-          <Aurora colorStops={["#0e7490", "#5eead4", "#1e3a8a"]} amplitude={0.8} blend={0.6} speed={0.3} />
-        </div>
-      )}
       <aside className="relative z-10 hidden w-[260px] shrink-0 flex-col border-r border-[var(--line)] bg-bg p-3 md:flex">
-        <Link href="/" className="mb-4 px-3 pt-1 font-display text-[22px] font-medium">Refero</Link>
+        <Link href="/" className="mb-4 px-3 pt-1 text-[17px] font-semibold tracking-tight">refero</Link>
         <button onClick={reset} className="flex h-9 items-center gap-2 rounded-lg bg-raised px-3 text-[14px] font-medium">
           <Plus size={16} strokeWidth={1.5} />New
         </button>
-        <p className="mb-2 mt-6 px-3 text-[13px] text-ink3">Recents</p>
+        <p className="label mb-2 mt-6 px-3">Recents</p>
         <nav className="flex-1 space-y-0.5 overflow-y-auto" aria-label="Recent runs">
           {recents.length === 0 && <p className="px-3 text-[13px] text-ink3">No runs yet</p>}
           {recents.map((r) => (
@@ -88,7 +81,7 @@ export default function AppPage() {
         <section className={`flex min-w-0 flex-col ${panelOpen ? "w-full md:w-[42%]" : "w-full"}`}>
           {!s.started ? (
             <div className="mx-auto flex w-full max-w-[720px] flex-1 flex-col justify-center px-6 pb-24">
-              <h1 className="mb-6 font-display text-[36px] leading-tight"><DecryptedText text="What do you want to research" animateOn="view" speed={40} maxIterations={8} sequential /></h1>
+              <h1 className="mb-6 font-display text-[40px] leading-[1.05]">What do you want to research</h1>
               {composer}
               <div className="mt-4 space-y-1">
                 {STARTERS.map((t) => (
@@ -105,7 +98,7 @@ export default function AppPage() {
                       <TriangleAlert size={16} strokeWidth={1.5} />Sample run with placeholder sources, not real research
                     </p>
                   )}
-                  <p className="ml-auto w-fit max-w-[85%] rounded-2xl bg-raised px-4 py-2.5 text-[15px] leading-6"><DecryptedText key={s.question} text={s.question} animateOn="view" speed={25} maxIterations={6} sequential /></p>
+                  <p className="ml-auto w-fit max-w-[85%] rounded-2xl bg-raised px-4 py-2.5 text-[15px] leading-6">{s.question}</p>
 
                   <ol className="flex flex-wrap gap-1.5" aria-label="Progress">
                     {STAGES.map((st, i) => {
@@ -114,7 +107,7 @@ export default function AppPage() {
                         <motion.li key={`${st}-${done}`} initial={false}
                           animate={done && !calm ? { boxShadow: ["0 0 0 0 rgba(94,234,212,0)", "0 0 18px 3px rgba(94,234,212,0.55)", "0 0 0 0 rgba(94,234,212,0)"] } : {}}
                           transition={{ duration: 0.9, ease: "easeOut" }}
-                          className={`rounded-md px-2 py-1 text-[12px] ${now ? "bg-mark font-medium text-card" : done ? "bg-[var(--ok-soft)] text-ok" : "text-ink3 hairline"}`}>
+                          className={`label rounded-full px-2.5 py-1 ${now ? "bg-mark font-medium !text-[var(--on-mark)]" : done ? "bg-[var(--ok-soft)] !text-ok" : "hairline"}`}>
                           {STAGE_LABEL[st]}
                         </motion.li>
                       );
@@ -128,9 +121,9 @@ export default function AppPage() {
                         ...(s.data.quotes_rejected !== undefined ? [{ k: "Quotes rejected", v: s.data.quotes_rejected, suf: "" }] : []),
                         ...(s.data.trust && s.data.trust.total ? [{ k: "Trust score", v: Math.round((s.data.trust.supported / s.data.trust.total) * 100), suf: "%" }] : []),
                       ].map((c) => (
-                        <div key={c.k} className="rounded-xl bg-card px-3 py-2.5 hairline">
-                          <dd className="font-mono text-[22px] leading-none text-ink tnum"><CountUp to={c.v} duration={1.2} trigger="load" suffix={c.suf} /></dd>
-                          <dt className="mt-1.5 text-[12px] text-ink3">{c.k}</dt>
+                        <div key={c.k} className="rounded-lg bg-card px-3 py-3 hairline">
+                          <dd className="font-mono text-[24px] leading-none text-ink tnum"><CountUp to={c.v} duration={1.2} trigger="load" suffix={c.suf} /></dd>
+                          <dt className="label mt-2">{c.k}</dt>
                         </div>
                       ))}
                     </dl>
@@ -139,7 +132,7 @@ export default function AppPage() {
                   {s.approval && <ApprovalCard key={s.approval.stage + s.approval.items.join("|")} a={s.approval} step={step} onDecide={decide} />}
 
                   {running && s.activity && !s.approval && (
-                    <p key={s.activity} className="rise text-[14px] text-ink3 opacity-70" role="status">{s.activity}</p>
+                    <p key={s.activity} className="rise text-[14px] text-ink2 opacity-80" role="status">{s.activity}</p>
                   )}
                   {s.error && <p className="rounded-xl bg-[var(--bad-soft)] px-4 py-3 text-[14px] text-bad" role="alert">{s.error}</p>}
                   {s.done && s.data.abstain && (
@@ -157,17 +150,17 @@ export default function AppPage() {
 
         {panelOpen && (
           <section className="hidden min-w-0 flex-1 flex-col border-l border-[var(--line)] bg-bg md:flex" aria-label="Results">
-            <div className="flex items-center gap-1 border-b border-[var(--line)] px-4 pt-3" role="tablist">
+            <div className="flex items-center gap-1 overflow-x-auto border-b border-[var(--line)] px-4 pt-3" role="tablist">
               {TABS.map((t) => {
                 const count = t === "Evidence" ? s.notes.length : t === "Checks" ? s.data.verdicts?.length : undefined;
                 return (
                   <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
-                    className={`-mb-px h-10 border-b-2 px-3 text-[14px] ${tab === t ? "border-ink font-medium" : "border-transparent text-ink3 hover:text-ink"}`}>
+                    className={`-mb-px h-10 shrink-0 border-b-2 px-3 text-[14px] ${tab === t ? "border-ink font-medium" : "border-transparent text-ink3 hover:text-ink"}`}>
                     {t}{count ? <span className="ml-1.5 text-[12px] text-ink3 tnum">{count}</span> : null}
                   </button>
                 );
               })}
-              {s.id && <Link href={`/constellation?run=${s.id}`} className="ml-auto mb-1 h-8 rounded-lg px-3 text-[13px] leading-8 text-ink2 hover:bg-raised">Constellation</Link>}
+              {s.id && <Link href={`/constellation?run=${s.id}`} className="ml-auto mb-1 h-8 shrink-0 whitespace-nowrap rounded-lg px-3 text-[13px] leading-8 text-ink2 hover:bg-raised">Constellation</Link>}
             </div>
             <div className="flex-1 overflow-y-auto px-6 py-6" role="tabpanel">
               {tab === "Report" && <Report data={s.data} notes={s.notes} markdown={s.report} />}
