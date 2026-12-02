@@ -167,6 +167,7 @@ export default function AppPage() {
                   </button>
                 );
               })}
+              {s.id && <Link href={`/constellation?run=${s.id}`} className="ml-auto mb-1 h-8 rounded-lg px-3 text-[13px] leading-8 text-ink2 hover:bg-raised">Constellation</Link>}
             </div>
             <div className="flex-1 overflow-y-auto px-6 py-6" role="tabpanel">
               {tab === "Report" && <Report data={s.data} notes={s.notes} markdown={s.report} />}

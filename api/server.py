@@ -255,3 +255,12 @@ def list_runs():
         except Exception:
             continue
     return sorted(out, key=lambda r: -r["t"])[:50]
+
+
+@app.get("/runs/{run_id}/graph")
+def run_graph(run_id: str):
+    from api.graph import graph_for_run
+    g = graph_for_run(run_id)
+    if g is None:
+        raise HTTPException(400, "Invalid run id")
+    return g

@@ -1,0 +1,114 @@
+.cst-root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #0b1020 0%, #05060a 75%);
+  color: #e6e8f0;
+  font-family: var(--font-space), system-ui, sans-serif;
+}
+.cst-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 1.5s ease, transform 1.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.cst-canvas.cst-in { opacity: 1; transform: scale(1); }
+.cst-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(40, 52, 110, 0.22) 0%, transparent 55%),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.7) 100%);
+}
+.cst-glass {
+  background: rgba(14, 18, 34, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+}
+.cst-mono { font-family: var(--font-jetbrains), ui-monospace, monospace; }
+.cst-overlay {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  max-width: min(440px, calc(100vw - 32px));
+  padding: 16px 18px;
+}
+.cst-counter { font-size: 13px; letter-spacing: 0.02em; color: #5eead4; }
+.cst-counter b { font-size: 22px; font-weight: 500; color: #f4f6fb; }
+.cst-headline { margin: 10px 0 6px; font-size: 18px; line-height: 1.3; font-weight: 600; }
+.cst-caption { margin: 0; font-size: 13px; color: rgba(230, 232, 240, 0.65); }
+.cst-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+.cst-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+}
+.cst-chip:hover { border-color: rgba(255, 255, 255, 0.3); }
+.cst-chip.cst-off { opacity: 0.4; }
+.cst-chip.cst-sample { color: #fbbf24; border-color: rgba(251, 191, 36, 0.4); cursor: default; }
+.cst-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px currentColor; }
+.cst-legend { position: absolute; left: 16px; bottom: 16px; padding: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+.cst-search { position: absolute; top: 16px; right: 16px; padding: 4px 6px 4px 12px; display: flex; align-items: center; gap: 8px; width: min(280px, calc(100vw - 32px)); }
+.cst-search input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 0;
+}
+.cst-tooltip {
+  position: fixed;
+  pointer-events: none;
+  padding: 8px 12px;
+  font-size: 13px;
+  max-width: 320px;
+  border-radius: 12px;
+  z-index: 20;
+}
+.cst-tooltip small { display: block; color: rgba(230, 232, 240, 0.55); font-size: 11px; margin-bottom: 2px; }
+.cst-drawer {
+  position: absolute;
+  top: 72px;
+  right: 16px;
+  bottom: 16px;
+  width: min(380px, calc(100vw - 32px));
+  padding: 18px;
+  overflow-y: auto;
+  transform: translateX(calc(100% + 24px));
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  z-index: 10;
+}
+.cst-drawer.cst-open { transform: translateX(0); }
+.cst-drawer h2 { font-size: 17px; margin: 6px 0 10px; line-height: 1.3; }
+.cst-drawer .cst-kind { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(230, 232, 240, 0.55); }
+.cst-drawer blockquote { margin: 10px 0; padding-left: 12px; border-left: 2px solid rgba(240, 171, 252, 0.6); font-style: italic; color: rgba(240, 242, 250, 0.9); font-size: 14px; line-height: 1.5; }
+.cst-item { padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); font-size: 13px; line-height: 1.45; }
+.cst-item button { all: unset; cursor: pointer; }
+.cst-item button:hover { color: #5eead4; }
+.cst-link { color: #5eead4; font-size: 13px; text-decoration: none; }
+.cst-link:hover { text-decoration: underline; }
+.cst-close { position: absolute; top: 12px; right: 12px; background: none; border: 0; color: inherit; cursor: pointer; opacity: 0.6; font-size: 18px; }
+.cst-badge { font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid currentColor; font-family: var(--font-jetbrains), ui-monospace, monospace; }
+.cst-bottomright { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 8px; }
+.cst-msg { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; color: rgba(230, 232, 240, 0.7); }
+@media (max-width: 640px) {
+  .cst-search { top: auto; bottom: 64px; right: 16px; }
+  .cst-headline { font-size: 15px; }
+}
