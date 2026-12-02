@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUp, ChevronDown, Plus, TriangleAlert } from "lucide-react";
+import { ArrowUp, ChevronDown, Network, Plus, TriangleAlert } from "lucide-react";
 import { motion } from "motion/react";
 import CountUp from "@/components/CountUp";
 import { fetchRecents, STAGES, STAGE_LABEL, useRun, type RecentRun } from "@/lib/run";
@@ -141,7 +141,14 @@ export default function AppPage() {
                     <p className="rounded-xl bg-raised px-4 py-3 text-[15px] text-ink2">Refero stopped because the evidence was too thin: {s.data.abstain.reason}</p>
                   )}
                   {s.done && !s.data.abstain && (
-                    <p className="text-[15px] text-ink2">Done{s.data.trust ? `: ${s.data.trust.trust}` : ""}. The Checks tab shows every sentence next to its quote.</p>
+                    <div className="space-y-3">
+                      <p className="text-[15px] text-ink2">Done{s.data.trust ? `: ${s.data.trust.trust}` : ""}. The Checks tab shows every sentence next to its quote.</p>
+                      {s.id && (
+                        <Link href={`/constellation?run=${s.id}`} className="pill inline-flex h-10 items-center gap-2 px-5 text-[15px] transition-transform hover:scale-[0.98]">
+                          <Network size={18} strokeWidth={1.5} />Open Constellation
+                        </Link>
+                      )}
+                    </div>
                   )}
                   <div ref={endRef} />
                 </div>
@@ -163,7 +170,7 @@ export default function AppPage() {
                   </button>
                 );
               })}
-              {s.id && <Link href={`/constellation?run=${s.id}`} className="ml-auto mb-1 h-8 shrink-0 whitespace-nowrap rounded-lg px-3 text-[14px] leading-8 text-ink2 hover:bg-raised">Constellation</Link>}
+              {s.id && <Link href={`/constellation?run=${s.id}`} className="ml-auto mb-1 inline-flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3.5 text-[14px] font-medium hairline hover:bg-raised"><Network size={16} strokeWidth={1.5} />Constellation</Link>}
             </div>
             <div className="flex-1 overflow-y-auto px-6 py-6" role="tabpanel">
               {tab === "Report" && <Report data={s.data} notes={s.notes} markdown={s.report} />}
