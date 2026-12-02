@@ -18,7 +18,7 @@ export type RunData = {
   trust?: { total: number; supported: number; partial: number; unsupported: number; unverified: number; trust: string };
   meter?: { counts: Record<string, number>; overall: string; stances?: Record<string, { stance: string }> };
   directions?: Direction[]; critiques?: Critique[]; totals?: Record<string, number>; recommendation?: Rec;
-  abstain?: { reason: string } | null;
+  abstain?: { reason: string } | null; quotes_rejected?: number;
 };
 export type RunState = {
   id: string | null; question: string; mock: boolean; stage: string | null; activity: string;

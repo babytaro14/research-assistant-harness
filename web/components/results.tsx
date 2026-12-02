@@ -1,6 +1,9 @@
 "use client";
 import React, { useMemo, useState } from "react";
 import { Check, X, ArrowUpRight, ChevronDown } from "lucide-react";
+import { motion } from "motion/react";
+import SpotlightCard from "@/components/SpotlightCard";
+import StarBorder from "@/components/StarBorder";
 import type { Note, RunData, Verdict } from "@/lib/run";
 
 const VERDICT: Record<string, { label: string; fg: string; bg: string }> = {
@@ -11,14 +14,16 @@ const VERDICT: Record<string, { label: string; fg: string; bg: string }> = {
 };
 const RANK = ["unsupported", "unverified", "partial", "supported"];
 
-export function VerdictBadge({ v }: { v: string }) {
+export function VerdictBadge({ v, delay = 0 }: { v: string; delay?: number }) {
   const s = VERDICT[v] ?? VERDICT.unverified;
   const Icon = v === "supported" ? Check : v === "unsupported" ? X : null;
   return (
-    <span className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[12px] font-medium" style={{ color: s.fg, background: s.bg }}>
+    <motion.span initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
+      transition={{ type: "spring", stiffness: 420, damping: 22, delay }}
+      className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[12px] font-medium" style={{ color: s.fg, background: s.bg }}>
       {Icon && <Icon size={12} strokeWidth={1.75} />}
       {s.label}
-    </span>
+    </motion.span>
   );
 }
 
@@ -100,7 +105,7 @@ export function Evidence({ notes, data }: { notes: Note[]; data: RunData }) {
           </select>
         </label>
       </div>
-      <div className="overflow-x-auto rounded-xl bg-card hairline">
+      <SpotlightCard theme="dark" className="overflow-x-auto rounded-xl! p-0! hairline">
         <table className="w-full min-w-[720px] border-collapse text-left text-[13px] leading-5">
           <thead className="text-ink3">
             <tr className="border-b border-[var(--line)]">
@@ -119,7 +124,7 @@ export function Evidence({ notes, data }: { notes: Note[]; data: RunData }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </SpotlightCard>
     </div>
   );
 }
@@ -140,9 +145,9 @@ export function Checks({ data, notes }: { data: RunData; notes: Note[] }) {
         </div>
       )}
       {sorted.map((v: Verdict, i) => (
-        <div key={i} className="rounded-xl bg-card p-4 hairline">
+        <SpotlightCard key={i} theme="dark" className="rounded-xl! p-4! hairline">
           <div className="mb-2 flex items-center justify-between gap-3">
-            <VerdictBadge v={v.verdict} />
+            <VerdictBadge v={v.verdict} delay={Math.min(i, 8) * 0.06} />
             <span className="flex gap-1">{v.cited.map((id) => <span key={id} className="font-mono text-[12px] text-ink3">{id}</span>)}</span>
           </div>
           <p className={`text-[15px] leading-6 ${v.verdict === "unsupported" ? "text-ink3 line-through" : ""}`}>{v.sentence}</p>
@@ -150,7 +155,7 @@ export function Checks({ data, notes }: { data: RunData; notes: Note[] }) {
           {v.cited.map((id) => byId[id] && (
             <p key={id} className="mt-2 text-[13px] leading-5 text-ink3"><span className="mark">“{byId[id].quote}”</span></p>
           ))}
-        </div>
+        </SpotlightCard>
       ))}
     </div>
   );
@@ -164,7 +169,7 @@ export function Review({ data }: { data: RunData }) {
   return (
     <div className="mx-auto max-w-[720px] space-y-6 pb-16">
       {rec?.status === "ok" && rec.direction && (
-        <section className="rounded-2xl bg-card p-5 hairline">
+        <StarBorder as="div" theme="dark" color="#5eead4" className="block! w-full p-5! text-left!">
           <p className="text-[13px] text-ink3">Recommended next step</p>
           <h3 className="mt-1 font-display text-[24px] leading-tight"><span className="mark">{rec.direction.title}</span></h3>
           <p className="mt-1 text-[13px] text-ink2 tnum">Reviewer score {rec.total}/{rec.max_total}</p>
@@ -173,7 +178,7 @@ export function Review({ data }: { data: RunData }) {
               <div key={h} className="mt-4"><p className="mb-1 text-[13px] font-medium">{h}</p>
                 <ul className="space-y-1 text-[14px] leading-6 text-ink2">{items.map((x, i) => <li key={i} className="pl-4 -indent-4">• {x}</li>)}</ul></div>
             ) : null)}
-        </section>
+        </StarBorder>
       )}
       {rec && rec.status !== "ok" && <p className="rounded-xl bg-raised px-4 py-3 text-[14px] text-ink2">{rec.message ?? "No recommendation was made."}</p>}
       <section>
@@ -183,13 +188,13 @@ export function Review({ data }: { data: RunData }) {
             const total = Number((totals ?? {})[String(d.id)] ?? 0);
             const win = rec?.direction?.id === d.id;
             return (
-              <div key={d.id} className="rounded-xl bg-card p-4 hairline">
+              <SpotlightCard key={d.id} theme="dark" className="rounded-xl! p-4! hairline">
                 <div className="flex items-start justify-between gap-4">
                   <div><p className="text-[15px] font-medium">{d.title}</p><p className="text-[13px] leading-5 text-ink2">{d.rationale}</p></div>
                   <p className="tnum text-[15px] font-medium">{total}</p>
                 </div>
                 <div className="mt-3 h-1.5 rounded-full bg-raised"><div className="h-full rounded-full" style={{ width: `${(total / max) * 100}%`, background: win ? "var(--mark)" : "var(--ink-3)" }} /></div>
-              </div>
+              </SpotlightCard>
             );
           })}
         </div>
@@ -197,7 +202,7 @@ export function Review({ data }: { data: RunData }) {
       <section>
         <p className="mb-2 text-[13px] text-ink3">Reviewer notes</p>
         {critiques?.map((c) => (
-          <div key={c.persona} className="mb-2 rounded-xl bg-card hairline">
+          <SpotlightCard key={c.persona} theme="dark" className="mb-2 rounded-xl! p-0! hairline">
             <button onClick={() => setOpen(open === c.persona ? null : c.persona)} className="flex w-full items-center justify-between px-4 py-3 text-left text-[14px] font-medium">
               {c.persona}<ChevronDown size={16} strokeWidth={1.5} className={open === c.persona ? "rotate-180" : ""} />
             </button>
@@ -209,7 +214,7 @@ export function Review({ data }: { data: RunData }) {
                 ))}
               </div>
             )}
-          </div>
+          </SpotlightCard>
         ))}
       </section>
     </div>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BlurFade } from "@/components/ui/blur-fade";
+import DecryptedText from "@/components/DecryptedText";
 import { LandingVisual } from "@/components/landing-visual";
 
 export default function Landing() {
@@ -15,7 +16,7 @@ export default function Landing() {
       <section className="mx-auto flex w-full max-w-[1200px] flex-col items-center px-6 pt-20 text-center md:pt-24">
         <BlurFade delay={0.05}>
           <h1 className="font-display text-[44px] font-normal leading-[1.05] text-ink md:text-[68px]">
-            Research you can <span className="mark">check</span>
+            <DecryptedText text="Research you can check" animateOn="view" speed={45} maxIterations={10} sequential />
           </h1>
         </BlurFade>
         <BlurFade delay={0.15}>
@@ -26,7 +27,7 @@ export default function Landing() {
         <BlurFade delay={0.25}>
           <Link
             href="/app"
-            className="mt-8 inline-flex h-12 items-center rounded-[10px] bg-ink px-6 text-[15px] font-medium text-card transition-transform hover:scale-[0.98]"
+            className="mt-8 inline-flex h-12 items-center rounded-[10px] bg-mark px-6 text-[15px] font-medium text-card transition-transform hover:scale-[0.98]"
           >
             Try now
           </Link>
@@ -34,7 +35,7 @@ export default function Landing() {
       </section>
 
       <section className="px-6 pb-24 pt-20">
-        <BlurFade delay={0.35} inView>
+        <BlurFade delay={0.35}>
           <LandingVisual />
         </BlurFade>
       </section>

@@ -59,7 +59,7 @@ export function ApprovalCard({ a, step, onDecide }: {
         ) : <span />}
         <button disabled={!clean.length}
           onClick={() => onDecide(edited ? { decision: "edit", items: clean } : { decision: "approve" })}
-          className="h-9 rounded-lg bg-ink px-4 text-[14px] font-medium text-card disabled:opacity-40">
+          className="h-9 rounded-lg bg-mark px-4 text-[14px] font-medium text-card disabled:opacity-40">
           {edited ? "Approve edits" : "Approve"}
         </button>
       </footer>

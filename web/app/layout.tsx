@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Fraunces, Instrument_Sans, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], weight: ["400", "500"] });
-const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"], weight: ["400", "500", "600"] });
-const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], weight: ["400", "500"] });
+// Same families as trystudio.ai (Geist Sans + Geist Mono). CSS variable names are kept for existing components.
+const space = Geist({ variable: "--font-space", subsets: ["latin"], weight: ["400", "500", "600"] });
+const jb = Geist_Mono({ variable: "--font-jetbrains", subsets: ["latin"], weight: ["400", "500"] });
 
 export const metadata: Metadata = {
   title: "Refero",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${instrument.variable} ${mono.variable} h-full`}>
+    <html lang="en" className={`${space.variable} ${jb.variable} h-full`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

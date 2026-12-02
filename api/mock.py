@@ -53,7 +53,7 @@ def run_mock(s, approve):
     for i, (claim, quote, title, url, conf) in enumerate(NOTES, 1):
         s.emit("note", note={"id": f"note-{i}", "claim": claim, "quote": quote, "source_url": url,
                              "source_title": title, "confidence": conf}); time.sleep(0.8)
-    s.emit("state", stage="gather", data={"n_notes": len(NOTES), "abstain": None})
+    s.emit("state", stage="gather", data={"n_notes": len(NOTES), "abstain": None, "quotes_rejected": 0})
     s.emit("stage", name="gather", status="done")
 
     step("synthesize", 2)
