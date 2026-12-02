@@ -1,0 +1,1146 @@
+{
+ "question": "Sample question (placeholder): how do machine learning methods compare on a classification task?",
+ "sample": true,
+ "stats": {
+  "notes": 41,
+  "concepts": 14,
+  "sources": 10
+ },
+ "nodes": [
+  {
+   "id": "c:model-accuracy",
+   "type": "concept",
+   "label": "Model accuracy",
+   "weight": 3
+  },
+  {
+   "id": "c:dataset-size",
+   "type": "concept",
+   "label": "Dataset size",
+   "weight": 6
+  },
+  {
+   "id": "c:training-cost",
+   "type": "concept",
+   "label": "Training cost",
+   "weight": 1
+  },
+  {
+   "id": "c:class-imbalance",
+   "type": "concept",
+   "label": "Class imbalance",
+   "weight": 4
+  },
+  {
+   "id": "c:explainability",
+   "type": "concept",
+   "label": "Explainability",
+   "weight": 2
+  },
+  {
+   "id": "c:baseline-comparison",
+   "type": "concept",
+   "label": "Baseline comparison",
+   "weight": 1
+  },
+  {
+   "id": "c:feature-engineering",
+   "type": "concept",
+   "label": "Feature engineering",
+   "weight": 3
+  },
+  {
+   "id": "c:evaluation-metrics",
+   "type": "concept",
+   "label": "Evaluation metrics",
+   "weight": 4
+  },
+  {
+   "id": "c:data-quality",
+   "type": "concept",
+   "label": "Data quality",
+   "weight": 5
+  },
+  {
+   "id": "c:latency",
+   "type": "concept",
+   "label": "Latency",
+   "weight": 2
+  },
+  {
+   "id": "c:robustness",
+   "type": "concept",
+   "label": "Robustness",
+   "weight": 1
+  },
+  {
+   "id": "c:fairness",
+   "type": "concept",
+   "label": "Fairness",
+   "weight": 1
+  },
+  {
+   "id": "c:reproducibility",
+   "type": "concept",
+   "label": "Reproducibility",
+   "weight": 2
+  },
+  {
+   "id": "c:sample-size",
+   "type": "concept",
+   "label": "Sample size",
+   "weight": 2
+  },
+  {
+   "id": "s:paper-1",
+   "type": "source",
+   "label": "Example Study 1 (placeholder)",
+   "kind": "paper",
+   "url": "https://example.org/study-1",
+   "stance": "contradicts",
+   "year": 2018
+  },
+  {
+   "id": "s:paper-2",
+   "type": "source",
+   "label": "Example Study 2 (placeholder)",
+   "kind": "paper",
+   "url": "https://example.org/study-2",
+   "stance": "supports",
+   "year": 2019
+  },
+  {
+   "id": "s:paper-3",
+   "type": "source",
+   "label": "Example Study 3 (placeholder)",
+   "kind": "paper",
+   "url": "https://example.org/study-3",
+   "stance": "supports",
+   "year": 2020
+  },
+  {
+   "id": "s:paper-4",
+   "type": "source",
+   "label": "Example Study 4 (placeholder)",
+   "kind": "paper",
+   "url": "https://example.org/study-4",
+   "stance": "supports",
+   "year": 2021
+  },
+  {
+   "id": "s:paper-5",
+   "type": "source",
+   "label": "Example Study 5 (placeholder)",
+   "kind": "paper",
+   "url": "https://example.org/study-5",
+   "stance": "mixed",
+   "year": 2022
+  },
+  {
+   "id": "s:paper-6",
+   "type": "source",
+   "label": "Example Study 6 (placeholder)",
+   "kind": "paper",
+   "url": "https://example.org/study-6",
+   "stance": "supports",
+   "year": 2023
+  },
+  {
+   "id": "s:paper-7",
+   "type": "source",
+   "label": "Example Study 7 (placeholder)",
+   "kind": "paper",
+   "url": "https://example.org/study-7",
+   "stance": "contradicts",
+   "year": 2024
+  },
+  {
+   "id": "s:paper-8",
+   "type": "source",
+   "label": "Example Study 8 (placeholder)",
+   "kind": "paper",
+   "url": "https://example.org/study-8",
+   "stance": "mixed",
+   "year": 2018
+  },
+  {
+   "id": "s:paper-9",
+   "type": "source",
+   "label": "Example Study 9 (placeholder)",
+   "kind": "paper",
+   "url": "https://example.org/study-9",
+   "stance": "supports",
+   "year": 2019
+  },
+  {
+   "id": "s:paper-10",
+   "type": "source",
+   "label": "Example Study 10 (placeholder)",
+   "kind": "paper",
+   "url": "https://example.org/study-10",
+   "stance": "mixed",
+   "year": 2020
+  },
+  {
+   "id": "n:note-1",
+   "type": "note",
+   "label": "Placeholder finding 1: a claim about class imbalance.",
+   "quote": "Placeholder quote 1. In the real product this is the verbatim sentence copied from the source about class imbalance.",
+   "source": "s:paper-1",
+   "url": "https://example.org/study-1",
+   "verdict": "unverified"
+  },
+  {
+   "id": "n:note-2",
+   "type": "note",
+   "label": "Placeholder finding 2: a claim about model accuracy.",
+   "quote": "Placeholder quote 2. In the real product this is the verbatim sentence copied from the source about model accuracy.",
+   "source": "s:paper-1",
+   "url": "https://example.org/study-1",
+   "verdict": "unsupported"
+  },
+  {
+   "id": "n:note-3",
+   "type": "note",
+   "label": "Placeholder finding 3: a claim about robustness.",
+   "quote": "Placeholder quote 3. In the real product this is the verbatim sentence copied from the source about robustness.",
+   "source": "s:paper-1",
+   "url": "https://example.org/study-1",
+   "verdict": "partial"
+  },
+  {
+   "id": "n:note-4",
+   "type": "note",
+   "label": "Placeholder finding 4: a claim about dataset size.",
+   "quote": "Placeholder quote 4. In the real product this is the verbatim sentence copied from the source about dataset size.",
+   "source": "s:paper-1",
+   "url": "https://example.org/study-1",
+   "verdict": "unsupported"
+  },
+  {
+   "id": "n:note-5",
+   "type": "note",
+   "label": "Placeholder finding 5: a claim about robustness.",
+   "quote": "Placeholder quote 5. In the real product this is the verbatim sentence copied from the source about robustness.",
+   "source": "s:paper-1",
+   "url": "https://example.org/study-1",
+   "verdict": "unsupported"
+  },
+  {
+   "id": "n:note-6",
+   "type": "note",
+   "label": "Placeholder finding 6: a claim about dataset size.",
+   "quote": "Placeholder quote 6. In the real product this is the verbatim sentence copied from the source about dataset size.",
+   "source": "s:paper-2",
+   "url": "https://example.org/study-2",
+   "verdict": "supported"
+  },
+  {
+   "id": "n:note-7",
+   "type": "note",
+   "label": "Placeholder finding 7: a claim about class imbalance.",
+   "quote": "Placeholder quote 7. In the real product this is the verbatim sentence copied from the source about class imbalance.",
+   "source": "s:paper-2",
+   "url": "https://example.org/study-2",
+   "verdict": "supported"
+  },
+  {
+   "id": "n:note-8",
+   "type": "note",
+   "label": "Placeholder finding 8: a claim about class imbalance.",
+   "quote": "Placeholder quote 8. In the real product this is the verbatim sentence copied from the source about class imbalance.",
+   "source": "s:paper-2",
+   "url": "https://example.org/study-2",
+   "verdict": "unverified"
+  },
+  {
+   "id": "n:note-9",
+   "type": "note",
+   "label": "Placeholder finding 9: a claim about dataset size.",
+   "quote": "Placeholder quote 9. In the real product this is the verbatim sentence copied from the source about dataset size.",
+   "source": "s:paper-2",
+   "url": "https://example.org/study-2",
+   "verdict": "unverified"
+  },
+  {
+   "id": "n:note-10",
+   "type": "note",
+   "label": "Placeholder finding 10: a claim about data quality.",
+   "quote": "Placeholder quote 10. In the real product this is the verbatim sentence copied from the source about data quality.",
+   "source": "s:paper-3",
+   "url": "https://example.org/study-3",
+   "verdict": "unsupported"
+  },
+  {
+   "id": "n:note-11",
+   "type": "note",
+   "label": "Placeholder finding 11: a claim about data quality.",
+   "quote": "Placeholder quote 11. In the real product this is the verbatim sentence copied from the source about data quality.",
+   "source": "s:paper-3",
+   "url": "https://example.org/study-3",
+   "verdict": "unverified"
+  },
+  {
+   "id": "n:note-12",
+   "type": "note",
+   "label": "Placeholder finding 12: a claim about model accuracy.",
+   "quote": "Placeholder quote 12. In the real product this is the verbatim sentence copied from the source about model accuracy.",
+   "source": "s:paper-3",
+   "url": "https://example.org/study-3",
+   "verdict": "supported"
+  },
+  {
+   "id": "n:note-13",
+   "type": "note",
+   "label": "Placeholder finding 13: a claim about dataset size.",
+   "quote": "Placeholder quote 13. In the real product this is the verbatim sentence copied from the source about dataset size.",
+   "source": "s:paper-3",
+   "url": "https://example.org/study-3",
+   "verdict": "supported"
+  },
+  {
+   "id": "n:note-14",
+   "type": "note",
+   "label": "Placeholder finding 14: a claim about latency.",
+   "quote": "Placeholder quote 14. In the real product this is the verbatim sentence copied from the source about latency.",
+   "source": "s:paper-4",
+   "url": "https://example.org/study-4",
+   "verdict": "unsupported"
+  },
+  {
+   "id": "n:note-15",
+   "type": "note",
+   "label": "Placeholder finding 15: a claim about sample size.",
+   "quote": "Placeholder quote 15. In the real product this is the verbatim sentence copied from the source about sample size.",
+   "source": "s:paper-4",
+   "url": "https://example.org/study-4",
+   "verdict": "supported"
+  },
+  {
+   "id": "n:note-16",
+   "type": "note",
+   "label": "Placeholder finding 16: a claim about data quality.",
+   "quote": "Placeholder quote 16. In the real product this is the verbatim sentence copied from the source about data quality.",
+   "source": "s:paper-4",
+   "url": "https://example.org/study-4",
+   "verdict": "supported"
+  },
+  {
+   "id": "n:note-17",
+   "type": "note",
+   "label": "Placeholder finding 17: a claim about data quality.",
+   "quote": "Placeholder quote 17. In the real product this is the verbatim sentence copied from the source about data quality.",
+   "source": "s:paper-4",
+   "url": "https://example.org/study-4",
+   "verdict": "unverified"
+  },
+  {
+   "id": "n:note-18",
+   "type": "note",
+   "label": "Placeholder finding 18: a claim about sample size.",
+   "quote": "Placeholder quote 18. In the real product this is the verbatim sentence copied from the source about sample size.",
+   "source": "s:paper-5",
+   "url": "https://example.org/study-5",
+   "verdict": "partial"
+  },
+  {
+   "id": "n:note-19",
+   "type": "note",
+   "label": "Placeholder finding 19: a claim about feature engineering.",
+   "quote": "Placeholder quote 19. In the real product this is the verbatim sentence copied from the source about feature engineering.",
+   "source": "s:paper-5",
+   "url": "https://example.org/study-5",
+   "verdict": "unsupported"
+  },
+  {
+   "id": "n:note-20",
+   "type": "note",
+   "label": "Placeholder finding 20: a claim about feature engineering.",
+   "quote": "Placeholder quote 20. In the real product this is the verbatim sentence copied from the source about feature engineering.",
+   "source": "s:paper-5",
+   "url": "https://example.org/study-5",
+   "verdict": "unsupported"
+  },
+  {
+   "id": "n:note-21",
+   "type": "note",
+   "label": "Placeholder finding 21: a claim about data quality.",
+   "quote": "Placeholder quote 21. In the real product this is the verbatim sentence copied from the source about data quality.",
+   "source": "s:paper-5",
+   "url": "https://example.org/study-5",
+   "verdict": "supported"
+  },
+  {
+   "id": "n:note-22",
+   "type": "note",
+   "label": "Placeholder finding 22: a claim about model accuracy.",
+   "quote": "Placeholder quote 22. In the real product this is the verbatim sentence copied from the source about model accuracy.",
+   "source": "s:paper-6",
+   "url": "https://example.org/study-6",
+   "verdict": "supported"
+  },
+  {
+   "id": "n:note-23",
+   "type": "note",
+   "label": "Placeholder finding 23: a claim about class imbalance.",
+   "quote": "Placeholder quote 23. In the real product this is the verbatim sentence copied from the source about class imbalance.",
+   "source": "s:paper-6",
+   "url": "https://example.org/study-6",
+   "verdict": "supported"
+  },
+  {
+   "id": "n:note-24",
+   "type": "note",
+   "label": "Placeholder finding 24: a claim about evaluation metrics.",
+   "quote": "Placeholder quote 24. In the real product this is the verbatim sentence copied from the source about evaluation metrics.",
+   "source": "s:paper-6",
+   "url": "https://example.org/study-6",
+   "verdict": "unverified"
+  },
+  {
+   "id": "n:note-25",
+   "type": "note",
+   "label": "Placeholder finding 25: a claim about evaluation metrics.",
+   "quote": "Placeholder quote 25. In the real product this is the verbatim sentence copied from the source about evaluation metrics.",
+   "source": "s:paper-6",
+   "url": "https://example.org/study-6",
+   "verdict": "unsupported"
+  },
+  {
+   "id": "n:note-26",
+   "type": "note",
+   "label": "Placeholder finding 26: a claim about training cost.",
+   "quote": "Placeholder quote 26. In the real product this is the verbatim sentence copied from the source about training cost.",
+   "source": "s:paper-7",
+   "url": "https://example.org/study-7",
+   "verdict": "partial"
+  },
+  {
+   "id": "n:note-27",
+   "type": "note",
+   "label": "Placeholder finding 27: a claim about training cost.",
+   "quote": "Placeholder quote 27. In the real product this is the verbatim sentence copied from the source about training cost.",
+   "source": "s:paper-7",
+   "url": "https://example.org/study-7",
+   "verdict": "partial"
+  },
+  {
+   "id": "n:note-28",
+   "type": "note",
+   "label": "Placeholder finding 28: a claim about explainability.",
+   "quote": "Placeholder quote 28. In the real product this is the verbatim sentence copied from the source about explainability.",
+   "source": "s:paper-7",
+   "url": "https://example.org/study-7",
+   "verdict": "unsupported"
+  },
+  {
+   "id": "n:note-29",
+   "type": "note",
+   "label": "Placeholder finding 29: a claim about feature engineering.",
+   "quote": "Placeholder quote 29. In the real product this is the verbatim sentence copied from the source about feature engineering.",
+   "source": "s:paper-7",
+   "url": "https://example.org/study-7",
+   "verdict": "supported"
+  },
+  {
+   "id": "n:note-30",
+   "type": "note",
+   "label": "Placeholder finding 30: a claim about dataset size.",
+   "quote": "Placeholder quote 30. In the real product this is the verbatim sentence copied from the source about dataset size.",
+   "source": "s:paper-8",
+   "url": "https://example.org/study-8",
+   "verdict": "unsupported"
+  },
+  {
+   "id": "n:note-31",
+   "type": "note",
+   "label": "Placeholder finding 31: a claim about dataset size.",
+   "quote": "Placeholder quote 31. In the real product this is the verbatim sentence copied from the source about dataset size.",
+   "source": "s:paper-8",
+   "url": "https://example.org/study-8",
+   "verdict": "supported"
+  },
+  {
+   "id": "n:note-32",
+   "type": "note",
+   "label": "Placeholder finding 32: a claim about explainability.",
+   "quote": "Placeholder quote 32. In the real product this is the verbatim sentence copied from the source about explainability.",
+   "source": "s:paper-8",
+   "url": "https://example.org/study-8",
+   "verdict": "supported"
+  },
+  {
+   "id": "n:note-33",
+   "type": "note",
+   "label": "Placeholder finding 33: a claim about data quality.",
+   "quote": "Placeholder quote 33. In the real product this is the verbatim sentence copied from the source about data quality.",
+   "source": "s:paper-8",
+   "url": "https://example.org/study-8",
+   "verdict": "partial"
+  },
+  {
+   "id": "n:note-34",
+   "type": "note",
+   "label": "Placeholder finding 34: a claim about evaluation metrics.",
+   "quote": "Placeholder quote 34. In the real product this is the verbatim sentence copied from the source about evaluation metrics.",
+   "source": "s:paper-8",
+   "url": "https://example.org/study-8",
+   "verdict": "unsupported"
+  },
+  {
+   "id": "n:note-35",
+   "type": "note",
+   "label": "Placeholder finding 35: a claim about dataset size.",
+   "quote": "Placeholder quote 35. In the real product this is the verbatim sentence copied from the source about dataset size.",
+   "source": "s:paper-9",
+   "url": "https://example.org/study-9",
+   "verdict": "unsupported"
+  },
+  {
+   "id": "n:note-36",
+   "type": "note",
+   "label": "Placeholder finding 36: a claim about data quality.",
+   "quote": "Placeholder quote 36. In the real product this is the verbatim sentence copied from the source about data quality.",
+   "source": "s:paper-9",
+   "url": "https://example.org/study-9",
+   "verdict": "unverified"
+  },
+  {
+   "id": "n:note-37",
+   "type": "note",
+   "label": "Placeholder finding 37: a claim about data quality.",
+   "quote": "Placeholder quote 37. In the real product this is the verbatim sentence copied from the source about data quality.",
+   "source": "s:paper-9",
+   "url": "https://example.org/study-9",
+   "verdict": "supported"
+  },
+  {
+   "id": "n:note-38",
+   "type": "note",
+   "label": "Placeholder finding 38: a claim about fairness.",
+   "quote": "Placeholder quote 38. In the real product this is the verbatim sentence copied from the source about fairness.",
+   "source": "s:paper-10",
+   "url": "https://example.org/study-10",
+   "verdict": "supported"
+  },
+  {
+   "id": "n:note-39",
+   "type": "note",
+   "label": "Placeholder finding 39: a claim about evaluation metrics.",
+   "quote": "Placeholder quote 39. In the real product this is the verbatim sentence copied from the source about evaluation metrics.",
+   "source": "s:paper-10",
+   "url": "https://example.org/study-10",
+   "verdict": "partial"
+  },
+  {
+   "id": "n:note-40",
+   "type": "note",
+   "label": "Placeholder finding 40: a claim about evaluation metrics.",
+   "quote": "Placeholder quote 40. In the real product this is the verbatim sentence copied from the source about evaluation metrics.",
+   "source": "s:paper-10",
+   "url": "https://example.org/study-10",
+   "verdict": "supported"
+  },
+  {
+   "id": "n:note-41",
+   "type": "note",
+   "label": "Placeholder finding 41: a claim about baseline comparison.",
+   "quote": "Placeholder quote 41. In the real product this is the verbatim sentence copied from the source about baseline comparison.",
+   "source": "s:paper-10",
+   "url": "https://example.org/study-10",
+   "verdict": "supported"
+  }
+ ],
+ "links": [
+  {
+   "source": "n:note-1",
+   "target": "s:paper-1",
+   "weight": 1
+  },
+  {
+   "source": "n:note-2",
+   "target": "s:paper-1",
+   "weight": 1
+  },
+  {
+   "source": "n:note-3",
+   "target": "s:paper-1",
+   "weight": 1
+  },
+  {
+   "source": "n:note-4",
+   "target": "s:paper-1",
+   "weight": 1
+  },
+  {
+   "source": "n:note-5",
+   "target": "s:paper-1",
+   "weight": 1
+  },
+  {
+   "source": "n:note-6",
+   "target": "s:paper-2",
+   "weight": 1
+  },
+  {
+   "source": "n:note-7",
+   "target": "s:paper-2",
+   "weight": 1
+  },
+  {
+   "source": "n:note-8",
+   "target": "s:paper-2",
+   "weight": 1
+  },
+  {
+   "source": "n:note-9",
+   "target": "s:paper-2",
+   "weight": 1
+  },
+  {
+   "source": "n:note-10",
+   "target": "s:paper-3",
+   "weight": 1
+  },
+  {
+   "source": "n:note-11",
+   "target": "s:paper-3",
+   "weight": 1
+  },
+  {
+   "source": "n:note-12",
+   "target": "s:paper-3",
+   "weight": 1
+  },
+  {
+   "source": "n:note-13",
+   "target": "s:paper-3",
+   "weight": 1
+  },
+  {
+   "source": "n:note-14",
+   "target": "s:paper-4",
+   "weight": 1
+  },
+  {
+   "source": "n:note-15",
+   "target": "s:paper-4",
+   "weight": 1
+  },
+  {
+   "source": "n:note-16",
+   "target": "s:paper-4",
+   "weight": 1
+  },
+  {
+   "source": "n:note-17",
+   "target": "s:paper-4",
+   "weight": 1
+  },
+  {
+   "source": "n:note-18",
+   "target": "s:paper-5",
+   "weight": 1
+  },
+  {
+   "source": "n:note-19",
+   "target": "s:paper-5",
+   "weight": 1
+  },
+  {
+   "source": "n:note-20",
+   "target": "s:paper-5",
+   "weight": 1
+  },
+  {
+   "source": "n:note-21",
+   "target": "s:paper-5",
+   "weight": 1
+  },
+  {
+   "source": "n:note-22",
+   "target": "s:paper-6",
+   "weight": 1
+  },
+  {
+   "source": "n:note-23",
+   "target": "s:paper-6",
+   "weight": 1
+  },
+  {
+   "source": "n:note-24",
+   "target": "s:paper-6",
+   "weight": 1
+  },
+  {
+   "source": "n:note-25",
+   "target": "s:paper-6",
+   "weight": 1
+  },
+  {
+   "source": "n:note-26",
+   "target": "s:paper-7",
+   "weight": 1
+  },
+  {
+   "source": "n:note-27",
+   "target": "s:paper-7",
+   "weight": 1
+  },
+  {
+   "source": "n:note-28",
+   "target": "s:paper-7",
+   "weight": 1
+  },
+  {
+   "source": "n:note-29",
+   "target": "s:paper-7",
+   "weight": 1
+  },
+  {
+   "source": "n:note-30",
+   "target": "s:paper-8",
+   "weight": 1
+  },
+  {
+   "source": "n:note-31",
+   "target": "s:paper-8",
+   "weight": 1
+  },
+  {
+   "source": "n:note-32",
+   "target": "s:paper-8",
+   "weight": 1
+  },
+  {
+   "source": "n:note-33",
+   "target": "s:paper-8",
+   "weight": 1
+  },
+  {
+   "source": "n:note-34",
+   "target": "s:paper-8",
+   "weight": 1
+  },
+  {
+   "source": "n:note-35",
+   "target": "s:paper-9",
+   "weight": 1
+  },
+  {
+   "source": "n:note-36",
+   "target": "s:paper-9",
+   "weight": 1
+  },
+  {
+   "source": "n:note-37",
+   "target": "s:paper-9",
+   "weight": 1
+  },
+  {
+   "source": "n:note-38",
+   "target": "s:paper-10",
+   "weight": 1
+  },
+  {
+   "source": "n:note-39",
+   "target": "s:paper-10",
+   "weight": 1
+  },
+  {
+   "source": "n:note-40",
+   "target": "s:paper-10",
+   "weight": 1
+  },
+  {
+   "source": "n:note-41",
+   "target": "s:paper-10",
+   "weight": 1
+  },
+  {
+   "source": "s:paper-1",
+   "target": "c:class-imbalance",
+   "weight": 1
+  },
+  {
+   "source": "s:paper-1",
+   "target": "c:model-accuracy",
+   "weight": 1
+  },
+  {
+   "source": "s:paper-1",
+   "target": "c:dataset-size",
+   "weight": 1
+  },
+  {
+   "source": "s:paper-1",
+   "target": "c:feature-engineering",
+   "weight": 3
+  },
+  {
+   "source": "s:paper-1",
+   "target": "c:robustness",
+   "weight": 1
+  },
+  {
+   "source": "s:paper-2",
+   "target": "c:class-imbalance",
+   "weight": 1
+  },
+  {
+   "source": "s:paper-2",
+   "target": "c:dataset-size",
+   "weight": 2
+  },
+  {
+   "source": "s:paper-2",
+   "target": "c:evaluation-metrics",
+   "weight": 3
+  },
+  {
+   "source": "s:paper-3",
+   "target": "c:model-accuracy",
+   "weight": 1
+  },
+  {
+   "source": "s:paper-3",
+   "target": "c:reproducibility",
+   "weight": 2
+  },
+  {
+   "source": "s:paper-3",
+   "target": "c:data-quality",
+   "weight": 2
+  },
+  {
+   "source": "s:paper-3",
+   "target": "c:dataset-size",
+   "weight": 1
+  },
+  {
+   "source": "s:paper-4",
+   "target": "c:latency",
+   "weight": 1
+  },
+  {
+   "source": "s:paper-4",
+   "target": "c:sample-size",
+   "weight": 2
+  },
+  {
+   "source": "s:paper-4",
+   "target": "c:data-quality",
+   "weight": 3
+  },
+  {
+   "source": "s:paper-5",
+   "target": "c:data-quality",
+   "weight": 2
+  },
+  {
+   "source": "s:paper-5",
+   "target": "c:sample-size",
+   "weight": 3
+  },
+  {
+   "source": "s:paper-5",
+   "target": "c:feature-engineering",
+   "weight": 3
+  },
+  {
+   "source": "s:paper-6",
+   "target": "c:class-imbalance",
+   "weight": 2
+  },
+  {
+   "source": "s:paper-6",
+   "target": "c:model-accuracy",
+   "weight": 1
+  },
+  {
+   "source": "s:paper-6",
+   "target": "c:evaluation-metrics",
+   "weight": 3
+  },
+  {
+   "source": "s:paper-7",
+   "target": "c:explainability",
+   "weight": 3
+  },
+  {
+   "source": "s:paper-7",
+   "target": "c:feature-engineering",
+   "weight": 3
+  },
+  {
+   "source": "s:paper-7",
+   "target": "c:training-cost",
+   "weight": 3
+  },
+  {
+   "source": "s:paper-8",
+   "target": "c:dataset-size",
+   "weight": 3
+  },
+  {
+   "source": "s:paper-8",
+   "target": "c:data-quality",
+   "weight": 3
+  },
+  {
+   "source": "s:paper-8",
+   "target": "c:explainability",
+   "weight": 1
+  },
+  {
+   "source": "s:paper-8",
+   "target": "c:evaluation-metrics",
+   "weight": 2
+  },
+  {
+   "source": "s:paper-8",
+   "target": "c:latency",
+   "weight": 3
+  },
+  {
+   "source": "s:paper-9",
+   "target": "c:dataset-size",
+   "weight": 3
+  },
+  {
+   "source": "s:paper-9",
+   "target": "c:data-quality",
+   "weight": 2
+  },
+  {
+   "source": "s:paper-9",
+   "target": "c:reproducibility",
+   "weight": 2
+  },
+  {
+   "source": "s:paper-10",
+   "target": "c:class-imbalance",
+   "weight": 2
+  },
+  {
+   "source": "s:paper-10",
+   "target": "c:baseline-comparison",
+   "weight": 2
+  },
+  {
+   "source": "s:paper-10",
+   "target": "c:dataset-size",
+   "weight": 1
+  },
+  {
+   "source": "s:paper-10",
+   "target": "c:evaluation-metrics",
+   "weight": 2
+  },
+  {
+   "source": "s:paper-10",
+   "target": "c:fairness",
+   "weight": 3
+  },
+  {
+   "source": "c:model-accuracy",
+   "target": "c:dataset-size",
+   "weight": 2
+  },
+  {
+   "source": "c:model-accuracy",
+   "target": "c:class-imbalance",
+   "weight": 2
+  },
+  {
+   "source": "c:model-accuracy",
+   "target": "c:feature-engineering",
+   "weight": 1
+  },
+  {
+   "source": "c:model-accuracy",
+   "target": "c:robustness",
+   "weight": 1
+  },
+  {
+   "source": "c:dataset-size",
+   "target": "c:class-imbalance",
+   "weight": 3
+  },
+  {
+   "source": "c:dataset-size",
+   "target": "c:feature-engineering",
+   "weight": 1
+  },
+  {
+   "source": "c:dataset-size",
+   "target": "c:robustness",
+   "weight": 1
+  },
+  {
+   "source": "c:class-imbalance",
+   "target": "c:feature-engineering",
+   "weight": 1
+  },
+  {
+   "source": "c:class-imbalance",
+   "target": "c:robustness",
+   "weight": 1
+  },
+  {
+   "source": "c:feature-engineering",
+   "target": "c:robustness",
+   "weight": 1
+  },
+  {
+   "source": "c:dataset-size",
+   "target": "c:evaluation-metrics",
+   "weight": 3
+  },
+  {
+   "source": "c:class-imbalance",
+   "target": "c:evaluation-metrics",
+   "weight": 3
+  },
+  {
+   "source": "c:model-accuracy",
+   "target": "c:data-quality",
+   "weight": 1
+  },
+  {
+   "source": "c:model-accuracy",
+   "target": "c:reproducibility",
+   "weight": 1
+  },
+  {
+   "source": "c:dataset-size",
+   "target": "c:data-quality",
+   "weight": 3
+  },
+  {
+   "source": "c:dataset-size",
+   "target": "c:reproducibility",
+   "weight": 2
+  },
+  {
+   "source": "c:data-quality",
+   "target": "c:reproducibility",
+   "weight": 2
+  },
+  {
+   "source": "c:data-quality",
+   "target": "c:latency",
+   "weight": 2
+  },
+  {
+   "source": "c:data-quality",
+   "target": "c:sample-size",
+   "weight": 2
+  },
+  {
+   "source": "c:latency",
+   "target": "c:sample-size",
+   "weight": 1
+  },
+  {
+   "source": "c:feature-engineering",
+   "target": "c:data-quality",
+   "weight": 1
+  },
+  {
+   "source": "c:feature-engineering",
+   "target": "c:sample-size",
+   "weight": 1
+  },
+  {
+   "source": "c:model-accuracy",
+   "target": "c:evaluation-metrics",
+   "weight": 1
+  },
+  {
+   "source": "c:training-cost",
+   "target": "c:explainability",
+   "weight": 1
+  },
+  {
+   "source": "c:training-cost",
+   "target": "c:feature-engineering",
+   "weight": 1
+  },
+  {
+   "source": "c:explainability",
+   "target": "c:feature-engineering",
+   "weight": 1
+  },
+  {
+   "source": "c:dataset-size",
+   "target": "c:explainability",
+   "weight": 1
+  },
+  {
+   "source": "c:dataset-size",
+   "target": "c:latency",
+   "weight": 1
+  },
+  {
+   "source": "c:explainability",
+   "target": "c:evaluation-metrics",
+   "weight": 1
+  },
+  {
+   "source": "c:explainability",
+   "target": "c:data-quality",
+   "weight": 1
+  },
+  {
+   "source": "c:explainability",
+   "target": "c:latency",
+   "weight": 1
+  },
+  {
+   "source": "c:evaluation-metrics",
+   "target": "c:data-quality",
+   "weight": 1
+  },
+  {
+   "source": "c:evaluation-metrics",
+   "target": "c:latency",
+   "weight": 1
+  },
+  {
+   "source": "c:dataset-size",
+   "target": "c:baseline-comparison",
+   "weight": 1
+  },
+  {
+   "source": "c:dataset-size",
+   "target": "c:fairness",
+   "weight": 1
+  },
+  {
+   "source": "c:class-imbalance",
+   "target": "c:baseline-comparison",
+   "weight": 1
+  },
+  {
+   "source": "c:class-imbalance",
+   "target": "c:fairness",
+   "weight": 1
+  },
+  {
+   "source": "c:baseline-comparison",
+   "target": "c:evaluation-metrics",
+   "weight": 1
+  },
+  {
+   "source": "c:baseline-comparison",
+   "target": "c:fairness",
+   "weight": 1
+  },
+  {
+   "source": "c:evaluation-metrics",
+   "target": "c:fairness",
+   "weight": 1
+  }
+ ]
+}
